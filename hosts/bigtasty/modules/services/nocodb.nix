@@ -1,4 +1,6 @@
 {config, ...}: {
+  # No effect: the dashboard owns this tunnel's ingress (see the note in
+  # ../services-cloudflare.nix). MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS.
   services.cloudflared.tunnels."CFD_MAIN_TUNNEL".ingress = {
     "nocodb.theswisscheese.com" = {
       service = "http://localhost:8080";

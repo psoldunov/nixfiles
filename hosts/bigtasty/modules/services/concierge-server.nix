@@ -1,7 +1,7 @@
 # Concierge's Sync server. Plain HTTP on loopback; CFD_MAIN_TUNNEL exposes
-# it and TLS ends at Cloudflare. The hostname's DNS record is not managed
-# here: it is routed once, by hand on BigTasty (~/.cloudflared/cert.pem), with
-# `cloudflared tunnel route dns c6f55ee4-168e-4343-8df7-74810ef99d5b concierge.theswisscheese.com`.
+# it and TLS ends at Cloudflare. The public hostname (the ingress rule and
+# the proxied CNAME) lives on the Cloudflare side, not here; see the note in
+# ../services-cloudflare.nix. MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS.
 {
   config,
   inputs,
@@ -17,6 +17,7 @@
     dontCargoUseSystemLibs = true;
   };
 
+  # No effect: the dashboard owns this tunnel's ingress (see the header).
   services.cloudflared.tunnels."CFD_MAIN_TUNNEL".ingress = {
     # 127.0.0.1, not localhost: the server listens on IPv4 loopback only,
     # and localhost can resolve to ::1.

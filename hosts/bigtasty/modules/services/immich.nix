@@ -3,6 +3,9 @@
   pkgs,
   ...
 }: {
+  # Uncommenting this would not publish immich: the dashboard owns this
+  # tunnel's ingress (see the note in ../services-cloudflare.nix).
+  # MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS.
   # services.cloudflared.tunnels."CFD_MAIN_TUNNEL".ingress = {
   #   "immich.theswisscheese.com" = {
   #     service = "http://localhost:2283";
