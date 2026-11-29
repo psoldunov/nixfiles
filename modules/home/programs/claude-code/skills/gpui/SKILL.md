@@ -67,8 +67,8 @@ rely on one, and say so when you cite it:
 
 ## 4. Borrow a working implementation
 
-The three apps are `psoldunov/concierge`, `psoldunov/clokkr` and `psoldunov/numero` on GitHub, with
-local clones under `~/Ensemblr/repos/<app>` on Whopper. Paths below are relative to each repo:
+The three apps are Concierge in `ensemblr-hq/ensemblr`, `psoldunov/clokkr` and `psoldunov/numero` on
+GitHub, with local clones under `~/Ensemblr/repos/<repo>` on Whopper. Paths below are relative to each repo:
 
 - **Window frame with Root plugins:** Numero `crates/numero-app/src/frame.rs`, Concierge
   `crates/ensemblr-ui/src/window_frame.rs`.

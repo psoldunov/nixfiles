@@ -21,7 +21,7 @@
     portRange = {inherit (osConfig.programs.ensemblr.portRange) from to;};
     # shortcut: nixpkgs#537108's cargo hook points JEMALLOC_OVERRIDE at a
     # system jemalloc that doesn't exist; the package builds its own. Drop
-    # once psoldunov/concierge's nix/ensemblr.nix sets dontCargoUseSystemLibs.
+    # once ensemblr-hq/ensemblr's nix/ensemblr.nix sets dontCargoUseSystemLibs.
     package = inputs.concierge.packages.${pkgs.stdenv.hostPlatform.system}.ensemblr-headless.overrideAttrs {
       dontCargoUseSystemLibs = true;
     };
