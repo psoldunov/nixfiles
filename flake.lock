@@ -170,28 +170,6 @@
         "type": "github"
       }
     },
-    "concierge": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay_2"
-      },
-      "locked": {
-        "lastModified": 1795969546,
-        "narHash": "sha256-pTxvRhebujddHfxvdakgdsXj6cWE1lSgh2U8GEzc2VA=",
-        "owner": "ensemblr-hq",
-        "repo": "ensemblr",
-        "rev": "c76dc2878415cbea81ceb25acfc2f2f4c3427333",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ensemblr-hq",
-        "ref": "master",
-        "repo": "ensemblr",
-        "type": "github"
-      }
-    },
     "context-mode": {
       "flake": false,
       "locked": {
@@ -292,6 +270,28 @@
       "original": {
         "owner": "nix-community",
         "repo": "disko",
+        "type": "github"
+      }
+    },
+    "ensemblr": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1795974149,
+        "narHash": "sha256-z28kwqeB/LL+7cgqomItuRDvijAuTGv4eiveQSunxJA=",
+        "owner": "ensemblr-hq",
+        "repo": "ensemblr",
+        "rev": "fd2f5d42e0ae61dd315403bcd94f46729735100f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ensemblr-hq",
+        "ref": "master",
+        "repo": "ensemblr",
         "type": "github"
       }
     },
@@ -1004,11 +1004,11 @@
         "catppuccin": "catppuccin",
         "catppuccin-vsc": "catppuccin-vsc",
         "clokkr": "clokkr",
-        "concierge": "concierge",
         "context-mode": "context-mode",
         "cursor-plugins": "cursor-plugins",
         "deckmaster": "deckmaster",
         "disko": "disko",
+        "ensemblr": "ensemblr",
         "ex-ussr-kinship-research": "ex-ussr-kinship-research",
         "figma": "figma",
         "firecrawl-cli": "firecrawl-cli",
@@ -1072,7 +1072,7 @@
     "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
-          "concierge",
+          "ensemblr",
           "nixpkgs"
         ]
       },

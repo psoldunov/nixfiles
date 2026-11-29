@@ -12,7 +12,7 @@
   pkgs,
   ...
 }: {
-  imports = [inputs.concierge.homeManagerModules.ensemblr];
+  imports = [inputs.ensemblr.homeManagerModules.ensemblr];
 
   programs.ensemblr = {
     enable = true;
@@ -22,7 +22,7 @@
     # shortcut: nixpkgs#537108's cargo hook points JEMALLOC_OVERRIDE at a
     # system jemalloc that doesn't exist; the package builds its own. Drop
     # once ensemblr-hq/ensemblr's nix/ensemblr.nix sets dontCargoUseSystemLibs.
-    package = inputs.concierge.packages.${pkgs.stdenv.hostPlatform.system}.ensemblr-headless.overrideAttrs {
+    package = inputs.ensemblr.packages.${pkgs.stdenv.hostPlatform.system}.ensemblr-headless.overrideAttrs {
       dontCargoUseSystemLibs = true;
     };
   };

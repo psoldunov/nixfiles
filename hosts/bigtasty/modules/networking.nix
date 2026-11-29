@@ -11,7 +11,7 @@ in {
   # the Workspaces' dev-server range, which the Home Manager side reads from
   # here. The range is Whopper's, chosen in hosts/whopper/modules/networking.nix:
   # above the kernel's ephemeral 32768-60999, unlike Ensemblr's default.
-  imports = [inputs.concierge.nixosModules.ensemblr];
+  imports = [inputs.ensemblr.nixosModules.ensemblr];
   programs.ensemblr = {
     fleet.openFirewall = true;
     portRange = {

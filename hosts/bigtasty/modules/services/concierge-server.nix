@@ -8,12 +8,12 @@
   pkgs,
   ...
 }: {
-  imports = [inputs.concierge.nixosModules.concierge-server];
+  imports = [inputs.ensemblr.nixosModules.concierge-server];
 
   # shortcut: nixpkgs#537108's cargo hook makes rusqlite link a system
   # SQLite the package doesn't have; it bundles its own. Drop once
   # ensemblr-hq/ensemblr's nix/concierge-server.nix sets dontCargoUseSystemLibs.
-  services.concierge-server.package = inputs.concierge.packages.${pkgs.stdenv.hostPlatform.system}.concierge-server.overrideAttrs {
+  services.concierge-server.package = inputs.ensemblr.packages.${pkgs.stdenv.hostPlatform.system}.concierge-server.overrideAttrs {
     dontCargoUseSystemLibs = true;
   };
 

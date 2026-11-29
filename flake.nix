@@ -247,15 +247,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Concierge: Claude for work outside code repositories. Used by
+    # Ensemblr (ensemblr-hq/ensemblr), which also ships Concierge. Used by
     # hosts/whopper/home/programs/concierge.nix (app + daemon),
     # hosts/whopper/home/programs/ensemblr.nix (Ensemblr's Rust build),
     # hosts/bigtasty/home/ensemblr.nix (headless Ensemblr), both hosts'
     # modules/networking.nix (Ensemblr's Fleet port and Workspace port range) and
     # hosts/bigtasty/modules/services/concierge-server.nix (Sync server). Bump with
-    # `nix flake update concierge`. The repo is public, so Nix fetches it
+    # `nix flake update ensemblr`. The repo is public, so Nix fetches it
     # without the GitHub token.
-    concierge = {
+    ensemblr = {
       url = "github:ensemblr-hq/ensemblr/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };

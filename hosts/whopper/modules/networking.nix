@@ -10,7 +10,7 @@
   # Workspaces' dev-server range, which the Home Manager side reads from here.
   imports = [
     inputs.skrepka.nixosModules.default
-    inputs.concierge.nixosModules.ensemblr
+    inputs.ensemblr.nixosModules.ensemblr
   ];
 
   programs.skrepka.openFirewall = true;

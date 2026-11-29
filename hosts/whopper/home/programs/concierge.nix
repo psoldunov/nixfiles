@@ -1,5 +1,5 @@
 # Concierge — Claude for work outside code repositories, from its own flake.
-# Bump it with `nix flake update concierge`.
+# Bump it with `nix flake update ensemblr`.
 #
 # Installs the git channel: the flake has no release channel and builds the
 # locked master commit from source, so the first build compiles the whole
@@ -22,7 +22,7 @@
   ...
 }: {
   imports = [
-    inputs.concierge.homeManagerModules.default
+    inputs.ensemblr.homeManagerModules.default
   ];
 
   programs.concierge = {
@@ -31,7 +31,7 @@
     # shortcut: nixpkgs#537108's cargo hook makes rusqlite link a system
     # SQLite the package doesn't have; it bundles its own. Drop once
     # ensemblr-hq/ensemblr's nix/concierge.nix sets dontCargoUseSystemLibs.
-    package = inputs.concierge.packages.${pkgs.stdenv.hostPlatform.system}.concierge.overrideAttrs {
+    package = inputs.ensemblr.packages.${pkgs.stdenv.hostPlatform.system}.concierge.overrideAttrs {
       dontCargoUseSystemLibs = true;
     };
   };

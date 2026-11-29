@@ -1,5 +1,5 @@
-# Ensemblr's Rust/GPUI build, from the concierge flake (bump with
-# `nix flake update concierge`).
+# Ensemblr's Rust/GPUI build, from the ensemblr flake (bump with
+# `nix flake update ensemblr`).
 #
 # The module installs the daemon, CLI (`ensemblr`) and app (`ensemblr-app`),
 # runs the daemon as the systemd user unit `ensemblr-daemon.service` and
@@ -13,7 +13,7 @@
   ...
 }: {
   imports = [
-    inputs.concierge.homeManagerModules.ensemblr
+    inputs.ensemblr.homeManagerModules.ensemblr
   ];
 
   programs.ensemblr = {
@@ -24,7 +24,7 @@
     # shortcut: nixpkgs#537108's cargo hook points JEMALLOC_OVERRIDE at a
     # system jemalloc that doesn't exist; the package builds its own. Drop
     # once ensemblr-hq/ensemblr's nix/ensemblr.nix sets dontCargoUseSystemLibs.
-    package = inputs.concierge.packages.${pkgs.stdenv.hostPlatform.system}.ensemblr.overrideAttrs {
+    package = inputs.ensemblr.packages.${pkgs.stdenv.hostPlatform.system}.ensemblr.overrideAttrs {
       dontCargoUseSystemLibs = true;
     };
   };
