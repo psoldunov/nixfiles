@@ -30,7 +30,7 @@
     ui.autostart = true;
     # shortcut: nixpkgs#537108's cargo hook makes rusqlite link a system
     # SQLite the package doesn't have; it bundles its own. Drop once
-    # psoldunov/concierge's nix/concierge.nix sets dontCargoUseSystemLibs.
+    # ensemblr-hq/ensemblr's nix/concierge.nix sets dontCargoUseSystemLibs.
     package = inputs.concierge.packages.${pkgs.stdenv.hostPlatform.system}.concierge.overrideAttrs {
       dontCargoUseSystemLibs = true;
     };

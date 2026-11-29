@@ -180,15 +180,15 @@
       "locked": {
         "lastModified": 1795969546,
         "narHash": "sha256-pTxvRhebujddHfxvdakgdsXj6cWE1lSgh2U8GEzc2VA=",
-        "owner": "psoldunov",
-        "repo": "concierge",
+        "owner": "ensemblr-hq",
+        "repo": "ensemblr",
         "rev": "c76dc2878415cbea81ceb25acfc2f2f4c3427333",
         "type": "github"
       },
       "original": {
-        "owner": "psoldunov",
+        "owner": "ensemblr-hq",
         "ref": "master",
-        "repo": "concierge",
+        "repo": "ensemblr",
         "type": "github"
       }
     },
