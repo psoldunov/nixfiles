@@ -211,8 +211,8 @@ in {
     })
     (app 4 {
       label = "Ensemblr";
-      icon = appIcon config.programs.ensemblr.package "dev.ensemblr.ensemblr";
-      desktopId = "dev.ensemblr.ensemblr";
+      icon = appIcon config.programs.ensemblr.package "dev.ensemblr.app";
+      desktopId = "dev.ensemblr.app";
     })
   ];
 
