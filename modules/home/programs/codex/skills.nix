@@ -24,6 +24,7 @@ in {
       // {
         code-review = local + "/code-review";
         council = local + "/council";
+        delete-comment = local + "/delete-comment";
         # Claude Code and pi also load ../claude-code/rules/rust/gpui.md on Rust
         # files; Codex has no path-scoped rules, so the description triggers it.
         gpui = local + "/gpui";

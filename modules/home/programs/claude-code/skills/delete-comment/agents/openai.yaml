@@ -1,0 +1,5 @@
+interface:
+  display_name: "Delete Comment"
+  short_description: "Triage code comments and ratchet them down"
+policy:
+  allow_implicit_invocation: false
