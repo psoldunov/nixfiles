@@ -452,6 +452,12 @@ Claude and Codex, so it is kept here rather than linked from a flake input.
 Its routes, CLI flags and the reason for each live in its `SKILL.md`. `codex`
 ships on the workstations and BigTasty. Codex gets the skill from `../codex/skills.nix` and pi through claude-bridge.
 
+`skills/delete-comment/` comes from a prompt Matt Pocock posted on X. The
+prompt bans every comment; the skill bans only what the repo's comment
+convention or `rules/common/comments.md` bans, so doc comments survive it. It
+runs only when typed: `disable-model-invocation` covers Claude Code and pi,
+and `agents/openai.yaml` covers Codex.
+
 ## Notes for future Claude sessions
 
 If you're editing Claude Code config: edit the nix module, not `~/.claude/`.
