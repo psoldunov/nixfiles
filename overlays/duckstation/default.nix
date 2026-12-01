@@ -1,24 +1,26 @@
 # DuckStation — the PlayStation 1 emulator by stenzek. nixpkgs dropped its
 # source build at upstream's request (the `duckstation` attr is now a throwing
 # alias) and upstream only ships prebuilt AppImages for Linux, so we wrap the
-# release AppImage in an FHS env with appimageTools and lift the desktop entry,
-# icons and metainfo out of it so Plasma lists it like a native app.
+# release AppImage in an FHS env with appimageTools and lift the desktop entry
+# and icons out of it so Plasma lists it like a native app. The AppImage on
+# `latest` ships no AppStream metainfo, so there is none to lift.
 #
-# Pinned (version + hash in pin.json next to this file) to a versioned
-# `v0.1-NNNNN` tag rather than the rolling `latest` release: upstream
-# re-uploads `latest` in place, which breaks the fixed-output hash on the next
-# rebuild.
+# Pinned (version + hash in pin.json next to this file) to the AppImage on the
+# rolling `latest` (stable) release. The versioned `v0.1-NNNNN` releases no
+# longer carry Linux AppImages. Upstream re-uploads `latest` in place, so a
+# machine that lacks the pinned AppImage in its store fails the fixed-output
+# hash once upstream moves on, until the pin is refreshed.
 #
-# `update_system` refreshes the pin to the newest versioned tag before every
-# rebuild. To refresh it on its own, run `update_duckstation` (optionally with
-# a version such as `0.1-11894`) and rebuild.
+# `update_system` and `fleet update` refresh the pin, and prefetch the
+# AppImage into the store, before every rebuild. To refresh it on its own,
+# run `update_duckstation` and rebuild.
 self: super: let
   pname = "duckstation";
   pin = super.lib.importJSON ./pin.json;
   inherit (pin) version;
 
   src = super.fetchurl {
-    url = "https://github.com/stenzek/duckstation/releases/download/v${version}/DuckStation-x64.AppImage";
+    url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage";
     inherit (pin) hash;
   };
 
@@ -46,9 +48,6 @@ in {
         -t $out/share/applications
       substituteInPlace $out/share/applications/org.duckstation.DuckStation.desktop \
         --replace-fail duckstation-qt duckstation
-      install -Dm444 \
-        ${appimageContents}/usr/share/metainfo/org.duckstation.DuckStation.metainfo.xml \
-        -t $out/share/metainfo
       cp -r --no-preserve=mode ${appimageContents}/usr/share/icons $out/share/icons
     '';
 

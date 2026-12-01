@@ -32,7 +32,7 @@
     distrobox
     fzf
     libheif
-    nvtopPackages.intel
+    nvtop
     libavif
     cloudflared
     libvdpau

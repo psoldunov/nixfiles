@@ -204,7 +204,7 @@
     mangohud
     vulkan-tools
     libva-utils
-    nvtopPackages.amd
+    nvtop
     rhythmbox
     libgpod
     hfsprogs

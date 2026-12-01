@@ -44,29 +44,35 @@
     echo "Claude Code pin: $CURRENT -> $VERSION"
   '';
 
-  # Pins overlays/duckstation to the newest versioned `v0.1-NNNNN` release (or
-  # the version given as $1, e.g. 0.1-11894). The rolling `latest` release is
-  # re-uploaded in place, so it can't hold a fixed hash. The AppImage is
-  # prefetched into the store, so the next rebuild reuses it.
+  # Pins overlays/duckstation to the AppImage on the rolling `latest` (stable)
+  # release. Upstream attaches Linux AppImages only to `latest` and `preview`;
+  # the versioned `v0.1-NNNNN` releases carry Windows and macOS builds only.
+  # `latest` is re-uploaded in place, so the pin records the asset's hash, and
+  # its upload date as the version. GitHub's asset digest tells whether it
+  # changed without downloading it. The AppImage is prefetched into the store,
+  # so the next rebuild reuses it even after upstream replaces it.
   update_duckstation = pkgs.writeShellScriptBin "update_duckstation" ''
     set -euo pipefail
     FLAKE_DIR="''${FLAKE_DIR:-''${HOME}/.nixfiles}"
     REPO="stenzek/duckstation"
+    ASSET="DuckStation-x64.AppImage"
     TARGET="$FLAKE_DIR/overlays/duckstation/pin.json"
-    VERSION="''${1:-$(${pkgs.curl}/bin/curl -fsSL "https://api.github.com/repos/$REPO/releases?per_page=30" \
-      | ${jq} -r '[.[] | select((.draft or .prerelease) | not) | .tag_name
-          | select(test("^v0\\.1-[0-9]+$")) | ltrimstr("v")]
-          | max_by(split("-")[1] | tonumber) // empty')}"
-    if ! [[ "$VERSION" =~ ^0\.1-[0-9]+$ ]]; then
-      echo "update_duckstation: unexpected version '$VERSION'" >&2
+    INFO="$(${pkgs.curl}/bin/curl -fsSL "https://api.github.com/repos/$REPO/releases/tags/latest" \
+      | ${jq} -c --arg asset "$ASSET" '.assets[] | select(.name == $asset)')"
+    VERSION="0.1-unstable-$(${jq} -r '.updated_at // empty | .[:10]' <<< "$INFO")"
+    if ! [[ "$VERSION" =~ ^0\.1-unstable-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+      echo "update_duckstation: no $ASSET on the latest release (version '$VERSION')" >&2
       exit 1
     fi
     CURRENT="$(${jq} -r .version "$TARGET" 2>/dev/null || echo none)"
-    if [ "$CURRENT" = "$VERSION" ]; then
-      echo "DuckStation already pinned at $VERSION."
+    CURRENT_HASH="$(${jq} -r .hash "$TARGET" 2>/dev/null || echo none)"
+    DIGEST="$(${jq} -r '.digest // empty | ltrimstr("sha256:")' <<< "$INFO")"
+    if [ -n "$DIGEST" ] \
+      && [ "$(nix hash convert --hash-algo sha256 --to sri "$DIGEST")" = "$CURRENT_HASH" ]; then
+      echo "DuckStation already pinned at $CURRENT."
       exit 0
     fi
-    URL="https://github.com/$REPO/releases/download/v$VERSION/DuckStation-x64.AppImage"
+    URL="https://github.com/$REPO/releases/download/latest/$ASSET"
     HASH="$(nix store prefetch-file --json "$URL" | ${jq} -r .hash)"
     if ! [[ "$HASH" =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]]; then
       echo "update_duckstation: unexpected hash '$HASH' for $URL" >&2
