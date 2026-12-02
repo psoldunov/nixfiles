@@ -53,6 +53,10 @@ in {
       # Codex gets them from ../codex/skills.nix.
       "${configDir}/skills/modern-web-guidance".source = "${inputs.modern-web-guidance}/skills/modern-web-guidance";
       "${configDir}/skills/chrome-extensions".source = "${inputs.modern-web-guidance}/skills/chrome-extensions";
+      # juliobsz's awwwards (build a site) and jury (score a site); its
+      # marketplace plugin is only these two. Codex gets them from ../codex/skills.nix.
+      "${configDir}/skills/awwwards".source = "${inputs.awwwards}/awwwards";
+      "${configDir}/skills/jury".source = "${inputs.awwwards}/jury";
       # Genealogy research for the former USSR; the repo root is the skill.
       # Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/ex-ussr-kinship-research".source = inputs.ex-ussr-kinship-research;

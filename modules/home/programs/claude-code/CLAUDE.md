@@ -185,6 +185,19 @@ time with `npx -y modern-web-guidance@latest search|retrieve`, so it needs
 `node` and network; Codex asks to run that outside its sandbox. Update with
 `nix flake update modern-web-guidance` and `rebuild_system`.
 
+juliobsz's skills repo (github.com/juliobsz/skills, the `awwwards` input)
+holds two skills at its root: `awwwards` builds a showcase site from a
+one-line brief, and `jury` scores any site the way an Awwwards jury would.
+`settings.nix` links both into `~/.claude/skills/` (Claude Code and pi), and
+`../codex/skills.nix` links them for Codex. Skip the repo's marketplace plugin
+and `npx skills add`, which would shadow these copies. Their scripts run with
+`node` from the skill folder (`$SKILL/scripts/*.mjs`) and write only into the
+site's project: `awwwards` adds `playwright` and `axe-core` there as dev
+dependencies, while `jury` installs them once into `~/.cache/jury`. `awwwards`
+overlaps `design-taste-frontend` and `impeccable` on landing pages; name the
+skill when it matters. Update with `nix flake update awwwards` and
+`rebuild_system`.
+
 `i-have-adhd` shapes answers for an ADHD reader: next action first, numbered
 steps, one closing next action. Its SessionStart hook injects the full ruleset
 only when `~/.claude/.i-have-adhd-always` exists, and `settings.nix` declares
