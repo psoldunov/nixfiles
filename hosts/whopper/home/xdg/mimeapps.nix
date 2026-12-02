@@ -16,8 +16,8 @@
   # ownership outright instead: the list below is authoritative, so anything an
   # app registers into [Added Associations] at runtime is discarded on rebuild.
   # Consequence: a handler that only ever existed at runtime must be declared
-  # in mime-defaults.nix or it is lost (slack, plexamp and cider-2 all
-  # registered their scheme handlers that way).
+  # in mime-defaults.nix or it is lost (slack, plexamp and spotify all
+  # register their scheme handlers that way).
   xdg.configFile."mimeapps.list".force = true;
 
   xdg.mimeApps = {
