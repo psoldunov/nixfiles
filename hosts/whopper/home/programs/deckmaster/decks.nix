@@ -219,15 +219,15 @@ in {
   weather.keys = deck.weatherPage;
 
   # Icons come from the installed packages the launchers start: ../../packages.nix
-  # (Cider, Plexamp, Fladder), ../../../modules/packages.nix
+  # (Spotify, Plexamp, Fladder), ../../../modules/packages.nix
   # (Rhythmbox) and the plasma6 module (Elisa).
   media.keys =
     [
       (back 0)
       (button 1 {
-        label = "Cider";
-        icon = appIcon pkgs.cider-2 "cider-2";
-        action.exec = launch "cider-2";
+        label = "Spotify";
+        icon = appIcon pkgs.spotify "spotify-client";
+        action.exec = launch "spotify";
       })
       (button 2 {
         label = "Plexamp";

@@ -8,7 +8,7 @@
   # BigTasty.
   home.packages = with pkgs; [
     zed-editor
-    cider-2
+    spotify
     ledger-live-desktop
     beets
     bruno

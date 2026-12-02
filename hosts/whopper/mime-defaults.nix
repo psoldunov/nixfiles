@@ -21,7 +21,7 @@ let
   musicPlayer = "org.kde.elisa.desktop";
   archiver = "org.kde.ark.desktop";
   torrentClient = "org.equeim.Tremotesf.desktop";
-  cider = "cider-2.desktop";
+  spotify = "spotify.desktop";
   telegram = "org.telegram.desktop.desktop";
   # Notion Calendar comes from home/programs/notion-calendar.nix.
   calendar = "notion-calendar.desktop";
@@ -98,12 +98,8 @@ in
     "x-scheme-handler/magnet"
     "application/x-bittorrent"
   ]
-  // handledBy cider [
-    "x-scheme-handler/cider"
-    "x-scheme-handler/itms"
-    "x-scheme-handler/itmss"
-    "x-scheme-handler/itunes"
-    "x-scheme-handler/music"
+  // handledBy spotify [
+    "x-scheme-handler/spotify"
   ]
   // handledBy telegram [
     "x-scheme-handler/tg"

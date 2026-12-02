@@ -113,6 +113,7 @@
       "screen-studio"
       "psoldunov/tap/skrepka"
       "slack"
+      "spotify"
       "telegram-desktop"
       "tg-pro"
       # Also feeds Claude Code's statusline (modules/home/darwin/default.nix).
