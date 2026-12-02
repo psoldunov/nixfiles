@@ -49,6 +49,22 @@
         "type": "github"
       }
     },
+    "awwwards": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796010769,
+        "narHash": "sha256-Mp07/Q/Ne1PrC615z+THAXlwLlr6bSMGUCk6FL1Yflk=",
+        "owner": "juliobsz",
+        "repo": "skills",
+        "rev": "65131d38dc5206b7cac77464fe98b40137d1a5fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "juliobsz",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "blueprint": {
       "inputs": {
         "nixpkgs": [
@@ -1000,6 +1016,7 @@
       "inputs": {
         "apple-fonts": "apple-fonts",
         "asustor-platform-driver": "asustor-platform-driver",
+        "awwwards": "awwwards",
         "brag": "brag",
         "catppuccin": "catppuccin",
         "catppuccin-vsc": "catppuccin-vsc",
