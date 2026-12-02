@@ -150,6 +150,11 @@
       flake = false;
     };
 
+    hallmark = {
+      url = "github:Nutlope/hallmark";
+      flake = false;
+    };
+
     i-have-adhd = {
       url = "github:ayghri/i-have-adhd";
       flake = false;

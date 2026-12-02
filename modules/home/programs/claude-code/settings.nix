@@ -57,6 +57,9 @@ in {
       # marketplace plugin is only these two. Codex gets them from ../codex/skills.nix.
       "${configDir}/skills/awwwards".source = "${inputs.awwwards}/awwwards";
       "${configDir}/skills/jury".source = "${inputs.awwwards}/jury";
+      # Nutlope's hallmark (anti-slop page design); its marketplace plugin is
+      # only this skill. Codex gets it from ../codex/skills.nix.
+      "${configDir}/skills/hallmark".source = "${inputs.hallmark}/skills/hallmark";
       # Genealogy research for the former USSR; the repo root is the skill.
       # Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/ex-ussr-kinship-research".source = inputs.ex-ussr-kinship-research;

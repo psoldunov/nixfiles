@@ -198,6 +198,21 @@ overlaps `design-taste-frontend` and `impeccable` on landing pages; name the
 skill when it matters. Update with `nix flake update awwwards` and
 `rebuild_system`.
 
+Nutlope's `hallmark` (github.com/Nutlope/hallmark, the `hallmark` input)
+designs new pages against a fixed floor of anti-slop rules and a dealt theme.
+`settings.nix` links `skills/hallmark` into `~/.claude/skills/` (Claude Code
+and pi), and `../codex/skills.nix` links it for Codex. Skip the repo's
+marketplace plugin, `npx skills add` and `scripts/install.mjs`, which would
+shadow this copy, and `scripts/install-hook.mjs`, which writes a lint hook
+into `~/.claude/settings.json` outside nix. Its scripts run with `node` from
+the skill folder and write only into the project's `.hallmark/`;
+`picture.mjs` and `theme.mjs index` edit the skill's own themes and are for
+upstream maintainers. `sloplint --render` also wants `puppeteer-core` and a
+Chrome at `CHROME_PATH`; without them only the static checks run. It
+overlaps `awwwards`, `design-taste-frontend` and `impeccable` on new pages;
+name the skill when it matters. Update with `nix flake update hallmark` and
+`rebuild_system`.
+
 `i-have-adhd` shapes answers for an ADHD reader: next action first, numbered
 steps, one closing next action. Its SessionStart hook injects the full ruleset
 only when `~/.claude/.i-have-adhd-always` exists, and `settings.nix` declares

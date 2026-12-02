@@ -497,6 +497,22 @@
         "type": "github"
       }
     },
+    "hallmark": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794398164,
+        "narHash": "sha256-xfHv/bcZcYoqEeX2hCZOADCEJ2m3tRDflKJmyiR5LNk=",
+        "owner": "Nutlope",
+        "repo": "hallmark",
+        "rev": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Nutlope",
+        "repo": "hallmark",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1030,6 +1046,7 @@
         "figma": "figma",
         "firecrawl-cli": "firecrawl-cli",
         "gpui-kit": "gpui-kit",
+        "hallmark": "hallmark",
         "home-manager": "home-manager",
         "humanizer": "humanizer",
         "i-have-adhd": "i-have-adhd",
