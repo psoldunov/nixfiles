@@ -155,6 +155,11 @@
       flake = false;
     };
 
+    unslop = {
+      url = "github:heydamir/unslop";
+      flake = false;
+    };
+
     i-have-adhd = {
       url = "github:ayghri/i-have-adhd";
       flake = false;

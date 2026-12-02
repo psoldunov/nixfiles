@@ -36,6 +36,8 @@ in {
         jury = "${inputs.awwwards}/jury";
         # Codex reads its agents/openai.yaml and references/flow.md § Harnesses.
         hallmark = "${inputs.hallmark}/skills/hallmark";
+        # Codex reads its agents/openai.yaml.
+        unslop = "${inputs.unslop}/skills/unslop";
         linear-issue = local + "/linear-issue";
         # The repo root is the skill; Codex reads its agents/openai.yaml too.
         humanizer = "${inputs.humanizer}";

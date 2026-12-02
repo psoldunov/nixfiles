@@ -1077,6 +1077,7 @@
         "steam-presence": "steam-presence",
         "taste-skill": "taste-skill",
         "token-station": "token-station",
+        "unslop": "unslop",
         "vscode-server": "vscode-server",
         "wye": "wye",
         "zen-browser": "zen-browser"
@@ -1428,6 +1429,22 @@
         "owner": "psoldunov",
         "ref": "master",
         "repo": "token-station",
+        "type": "github"
+      }
+    },
+    "unslop": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794704118,
+        "narHash": "sha256-cKa2aQFaQxONDWYcmm7ND9MG0Lf1UICWdsFtlYBhWWQ=",
+        "owner": "heydamir",
+        "repo": "unslop",
+        "rev": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heydamir",
+        "repo": "unslop",
         "type": "github"
       }
     },

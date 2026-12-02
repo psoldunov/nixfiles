@@ -213,6 +213,21 @@ overlaps `awwwards`, `design-taste-frontend` and `impeccable` on new pages;
 name the skill when it matters. Update with `nix flake update hallmark` and
 `rebuild_system`.
 
+heydamir's `unslop` (github.com/heydamir/unslop, the `unslop` input) redesigns
+an existing screen that looks AI-generated: an audit against its list of
+signs, a five-line direction it confirms with the user, then nine fix passes.
+`settings.nix` links `skills/unslop` into `~/.claude/skills/` (Claude Code and
+pi), and `../codex/skills.nix` links it for Codex. Skip the repo's marketplace
+plugin (`claude plugin install unslop`) and Codex's `$skill-installer`, which
+would shadow this copy. Its scripts run with `node` from the skill folder and
+write only into the project: `snapshot.mjs` saves a live page as HTML and
+`story.mjs` renders a before-and-after video. Both need `playwright` installed
+in the project (`npm install -D playwright`, then
+`npx playwright install chromium`, or a Chrome at `CHROME_PATH`), and
+`story.mjs` also needs `ffmpeg` on `PATH`. It overlaps `impeccable` on
+polishing existing UI and `hallmark` on anti-slop rules; `hallmark` is for new
+pages. Update with `nix flake update unslop` and `rebuild_system`.
+
 `i-have-adhd` shapes answers for an ADHD reader: next action first, numbered
 steps, one closing next action. Its SessionStart hook injects the full ruleset
 only when `~/.claude/.i-have-adhd-always` exists, and `settings.nix` declares
