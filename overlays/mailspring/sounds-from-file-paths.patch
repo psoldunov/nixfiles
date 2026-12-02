@@ -1,0 +1,19 @@
+--- a/app/internal_packages/custom-sounds/lib/main.ts
++++ b/app/internal_packages/custom-sounds/lib/main.ts
+@@ -1,10 +1,12 @@
+ import { SoundRegistry } from 'mailspring-exports';
+ 
+ export function activate() {
+-  SoundRegistry.register('send', 'mailspring://custom-sounds/CUSTOM_UI_Send_v1.ogg');
+-  SoundRegistry.register('confirm', 'mailspring://custom-sounds/CUSTOM_UI_Confirm_v1.ogg');
+-  SoundRegistry.register('hit-send', 'mailspring://custom-sounds/CUSTOM_UI_HitSend_v1.ogg');
+-  SoundRegistry.register('new-mail', 'mailspring://custom-sounds/CUSTOM_UI_NewMail_v1.ogg');
++  SoundRegistry.register({
++    send: ['internal_packages', 'custom-sounds', 'CUSTOM_UI_Send_v1.ogg'],
++    confirm: ['internal_packages', 'custom-sounds', 'CUSTOM_UI_Confirm_v1.ogg'],
++    'hit-send': ['internal_packages', 'custom-sounds', 'CUSTOM_UI_HitSend_v1.ogg'],
++    'new-mail': ['internal_packages', 'custom-sounds', 'CUSTOM_UI_NewMail_v1.ogg'],
++  });
+ }
+ 
+ export function deactivate() {
