@@ -34,11 +34,8 @@
 
   # Mailspring handles mail and calendar (replaces KDE PIM). It keeps account
   # secrets in the Secret Service, which KWallet provides here (see below).
-  # It runs on the upstream Electron binary: on nixpkgs' source-built Electron
-  # 44.11.5 its window process died with SIGTRAP (same stack every time, from
-  # 2026-12-01) and left the window frozen. Drop the override once a newer
-  # electron_44 lands and Mailspring stays up on it.
-  environment.systemPackages = [(pkgs.mailspring.override {electron_44 = pkgs.electron_44-bin;})];
+  # overlays/mailspring keeps its sounds from crashing the window.
+  environment.systemPackages = [pkgs.mailspring];
 
   # The plasma6 module turns programs.kde-pim on with mkDefault, which installs
   # Akonadi, kdepim-runtime, KMail, Kontact and Merkuro. Switch it off so none
