@@ -60,6 +60,9 @@ in {
       # Nutlope's hallmark (anti-slop page design); its marketplace plugin is
       # only this skill. Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/hallmark".source = "${inputs.hallmark}/skills/hallmark";
+      # heydamir's unslop (redesign AI-looking UI); its marketplace plugin is
+      # only this skill. Codex gets it from ../codex/skills.nix.
+      "${configDir}/skills/unslop".source = "${inputs.unslop}/skills/unslop";
       # Genealogy research for the former USSR; the repo root is the skill.
       # Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/ex-ussr-kinship-research".source = inputs.ex-ussr-kinship-research;
