@@ -1,0 +1,5 @@
+interface:
+  display_name: "Site Credit"
+  short_description: "Add the builder credit to a site's JSON-LD and llms.txt"
+policy:
+  allow_implicit_invocation: false
