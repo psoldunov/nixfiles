@@ -1206,7 +1206,7 @@
     "sf-compact": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-5qI/CsQ4O06tlYKVCw6DDukYEeaWdB6iO6un0XUqTkw=",
+        "narHash": "sha256-j4RtVtOB+bBOoNbIPSqqAmtU81heHNO2F1M6NAPjXuI=",
         "type": "file",
         "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg"
       },
@@ -1254,7 +1254,7 @@
     "sf-pro": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-vDM+4k+glslI427ijDZNXR+5zEfve8FhR1/IiTVNlRQ=",
+        "narHash": "sha256-1eV11pioXbyUc4RNHVStpTgWlGo+a0RfZf3G78xt6PU=",
         "type": "file",
         "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
       },
@@ -1270,11 +1270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796408925,
-        "narHash": "sha256-FuXFZZW6FOMJ+g8t4O5mL9tIUX3UzrPuSECi2nbHbIU=",
+        "lastModified": 1796413249,
+        "narHash": "sha256-Gbyhcb6WkXZ8OfljOqWOHzXHwfIROH4muUY1wTnuSbY=",
         "owner": "psoldunov",
         "repo": "skrepka",
-        "rev": "669b4f82a3fae969cdd4e76b725c1c9aca813759",
+        "rev": "69af6ce8ec5df9c03003a179040b78d89f420862",
         "type": "github"
       },
       "original": {
