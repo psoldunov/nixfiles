@@ -1270,11 +1270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791106394,
-        "narHash": "sha256-X3QydJYFTuxs+H7GxvPIgMqeavztCUky3QxGbd1f0/Y=",
+        "lastModified": 1796408925,
+        "narHash": "sha256-FuXFZZW6FOMJ+g8t4O5mL9tIUX3UzrPuSECi2nbHbIU=",
         "owner": "psoldunov",
         "repo": "skrepka",
-        "rev": "d7663510d5e8633b6858f75161fd05a7d371205f",
+        "rev": "669b4f82a3fae969cdd4e76b725c1c9aca813759",
         "type": "github"
       },
       "original": {
