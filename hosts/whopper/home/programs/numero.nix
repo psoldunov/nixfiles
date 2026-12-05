@@ -5,12 +5,19 @@
 # Bump it with `nix flake update numero`.
 #
 # The numero:// handler lives in hosts/whopper/mime-defaults.nix.
+#
+# aws-lc: since bdc47e8 the workspace pulls in aws-lc-sys, and nixpkgs' cargo
+# setup hook exports AWS_LC_SYS_USE_SYSTEM=1, so the build panics unless a
+# system AWS-LC is in buildInputs. Numero's own nix/package.nix lacks it;
+# drop this override once that file lists `aws-lc`.
 {
   inputs,
   pkgs,
   ...
 }: {
   home.packages = [
-    inputs.numero.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (inputs.numero.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      buildInputs = old.buildInputs ++ [pkgs.aws-lc];
+    }))
   ];
 }
