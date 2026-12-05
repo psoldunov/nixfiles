@@ -297,11 +297,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796387263,
-        "narHash": "sha256-PBq+6DAvvaFHjjMji5qdcKwMPgyYGm2a91Qh2mWl+o4=",
+        "lastModified": 1796420805,
+        "narHash": "sha256-7CfDFRoPRyJVCKXcDbc4FzkZceOHgEMNIg5ISPvkx6s=",
         "owner": "ensemblr-hq",
         "repo": "ensemblr",
-        "rev": "c349829ec14b7694fdf5089ff85418167c015b36",
+        "rev": "f8ece03584893330b3b71d76c59d1e45a63d55b7",
         "type": "github"
       },
       "original": {
@@ -1270,11 +1270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796413249,
-        "narHash": "sha256-Gbyhcb6WkXZ8OfljOqWOHzXHwfIROH4muUY1wTnuSbY=",
+        "lastModified": 1796450809,
+        "narHash": "sha256-2PMRzmaIIPgdBV18XmZutPpXixCSHtsj7+oi/zaarJY=",
         "owner": "psoldunov",
         "repo": "skrepka",
-        "rev": "69af6ce8ec5df9c03003a179040b78d89f420862",
+        "rev": "8facebc398f44ab6414046f13351944772bc6f9a",
         "type": "github"
       },
       "original": {
@@ -1418,11 +1418,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796397579,
-        "narHash": "sha256-aq6yqjsGihLo3HuHAgYEEjHIrTaUHuRNClX7JIe6EQw=",
+        "lastModified": 1796399402,
+        "narHash": "sha256-Rhxhpx6qiub6t0XtuqyZvL/AsE4aPXyzIP4mlzKEB+M=",
         "owner": "psoldunov",
         "repo": "token-station",
-        "rev": "0bd44777b8e034481d17556612e827f5b7bee709",
+        "rev": "6bb4ceaeb2b865df73b823a9d5e9beb971ca0606",
         "type": "github"
       },
       "original": {
