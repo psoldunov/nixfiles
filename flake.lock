@@ -297,11 +297,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796566167,
-        "narHash": "sha256-n5zKY7PyY7EVicLw/omgrERDU7i/8oTi+aBHxZ6tCsI=",
+        "lastModified": 1796581162,
+        "narHash": "sha256-SpBqv4Ofd0LJHAi0XRdUhqDBYjD6Fg0AIorYRNt6p2g=",
         "owner": "ensemblr-hq",
         "repo": "ensemblr",
-        "rev": "3f12426550e05bfc4d13f19f8d9ac1707cc45606",
+        "rev": "36d02c7a66e59bf2f6f1a3b077e193d94335de7a",
         "type": "github"
       },
       "original": {
