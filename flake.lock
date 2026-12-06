@@ -219,11 +219,11 @@
     },
     "crane_2": {
       "locked": {
-        "lastModified": 1789760033,
-        "narHash": "sha256-jtT4yxZpR8seYnlCMMWSSPlFN92zO6ICuZ8pJrmi86k=",
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "73b980519cefc727a5f6cc8e5c0947a2f9be6edd",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
         "type": "github"
       },
       "original": {
@@ -297,11 +297,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796420805,
-        "narHash": "sha256-7CfDFRoPRyJVCKXcDbc4FzkZceOHgEMNIg5ISPvkx6s=",
+        "lastModified": 1796566167,
+        "narHash": "sha256-n5zKY7PyY7EVicLw/omgrERDU7i/8oTi+aBHxZ6tCsI=",
         "owner": "ensemblr-hq",
         "repo": "ensemblr",
-        "rev": "f8ece03584893330b3b71d76c59d1e45a63d55b7",
+        "rev": "3f12426550e05bfc4d13f19f8d9ac1707cc45606",
         "type": "github"
       },
       "original": {
@@ -1477,11 +1477,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795078907,
-        "narHash": "sha256-sFNVJzYr60P+mRhkGQtb3lTuYtCPpnSKYTs2BV0Z2i0=",
+        "lastModified": 1796550164,
+        "narHash": "sha256-CqgmieES50hqDzLeojKO5V8KXpXYAe8lugP0xra9w60=",
         "owner": "psoldunov",
         "repo": "wye",
-        "rev": "27f4682678667e98b79b90e4174aadb7dfc99e8c",
+        "rev": "fc6a66293ec1616151e5ce36e5e066d0b48ccee4",
         "type": "github"
       },
       "original": {
