@@ -135,6 +135,9 @@ in {
         # Resend's hosted server for its email API. OAuth: sign in through /mcp.
         resend.url = "https://mcp.resend.com/mcp";
 
+        # Laravel Cloud's hosted server. OAuth (scope mcp:use): sign in through /mcp.
+        laravel-cloud.url = "https://cloud.laravel.com/mcp";
+
         # Insane Forms (github.com/psoldunov/insane-forms). Two servers, as the
         # app keeps them apart: /mcp reaches your own Workspaces, Sites, Forms
         # and Submissions; /mcp/admin is the platform admin portal (people,
