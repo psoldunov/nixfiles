@@ -129,6 +129,48 @@
     echo "Motrix pin: $CURRENT -> $VERSION"
   '';
 
+  # Pins overlays/amp-desktop to the newest amd64 .deb in Amp's apt
+  # repository. The repository's Packages index carries each .deb's sha256,
+  # so the pin is a plain file and needs no prefetch.
+  update_amp_desktop = pkgs.writeShellScriptBin "update_amp_desktop" ''
+    set -euo pipefail
+    FLAKE_DIR="''${FLAKE_DIR:-''${HOME}/.nixfiles}"
+    REPO="https://static.ampcode.com/linux"
+    TARGET="$FLAKE_DIR/overlays/amp-desktop/pin.json"
+    read -r VERSION FILENAME SHA256 < <(
+      ${pkgs.curl}/bin/curl -fsSL "$REPO/dists/stable/main/binary-amd64/Packages" \
+        | ${lib.getExe pkgs.gawk} -v RS= '/(^|\n)Package: amp-desktop\n/ {
+            v = f = s = ""
+            n = split($0, lines, "\n")
+            for (i = 1; i <= n; i++) {
+              if (lines[i] ~ /^Version: /) v = substr(lines[i], 10)
+              if (lines[i] ~ /^Filename: /) f = substr(lines[i], 11)
+              if (lines[i] ~ /^SHA256: /) s = substr(lines[i], 9)
+            }
+            print v, f, s
+          }' \
+        | sort -V | tail -n 1
+    )
+    if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] \
+      || [ "$FILENAME" != "$VERSION/amp-desktop-$VERSION-amd64.deb" ] \
+      || ! [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+      echo "update_amp_desktop: unexpected index entry '$VERSION $FILENAME $SHA256'" >&2
+      exit 1
+    fi
+    CURRENT="$(${jq} -r .version "$TARGET" 2>/dev/null || echo none)"
+    if [ "$CURRENT" = "$VERSION" ]; then
+      echo "Amp desktop already pinned at $VERSION."
+      exit 0
+    fi
+    HASH="$(nix hash convert --hash-algo sha256 --to sri "$SHA256")"
+    TMP="$(mktemp)"
+    trap 'rm -f "$TMP"' EXIT
+    ${jq} -n --arg version "$VERSION" --arg hash "$HASH" \
+      '{version: $version, hash: $hash}' > "$TMP"
+    install -m 644 "$TMP" "$TARGET"
+    echo "Amp desktop pin: $CURRENT -> $VERSION"
+  '';
+
   # Pins overlays/codex to the newest stable `rust-vX.Y.Z` release (or the
   # version given as $1, e.g. 0.167.0). The x86_64 musl package is
   # prefetched into the store, so the next rebuild reuses it.
@@ -316,6 +358,7 @@
         update_claude_code
         update_duckstation
         update_motrix
+        update_amp_desktop
         update_codex
         update_pi_coding_agent
       ];
@@ -345,6 +388,7 @@
         update_claude_code
         update_duckstation
         update_motrix
+        update_amp_desktop
         update_codex
         update_pi_coding_agent
         fleet

@@ -125,6 +125,9 @@ in
     "x-scheme-handler/linear" = "linear.desktop";
     "x-scheme-handler/notion" = "notion.desktop";
     "x-scheme-handler/numero" = "dev.soldunov.numero.desktop";
+    # Amp's sign-in returns through the second scheme.
+    "x-scheme-handler/amp" = "amp-desktop.desktop";
+    "x-scheme-handler/com.ampcode.amp.linux.auth" = "amp-desktop.desktop";
     # SteamGridDB's "Boop" buttons; sgdboop comes from modules/packages.nix.
     "x-scheme-handler/sgdb" = "com.steamgriddb.SGDBoop.desktop";
   }
