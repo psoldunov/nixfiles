@@ -15,5 +15,6 @@
     (import ../../../overlays/periphery.nix)
     (import ../../../overlays/solaar.nix {src = inputs.solaar;})
     (import ../../../overlays/mailspring)
+    (import ../../../overlays/amp-desktop)
   ];
 }
