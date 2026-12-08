@@ -6,6 +6,7 @@
 # (BigTasty has its own GitHub key).
 {...}: {
   imports = [
+    ../../../modules/home/programs/agent-browser.nix
     ../../../modules/home/workstation/cli.nix
     # Only the headless server: the Chrome-profile ones need a Chrome.
     ../../../modules/home/workstation/playwright.nix

@@ -23,9 +23,7 @@ You are an expert end-to-end testing specialist. Your mission is to ensure criti
 **Prefer Agent Browser over raw Playwright** — Semantic selectors, AI-optimized, auto-waiting, built on Playwright.
 
 ```bash
-# Setup
-npm install -g agent-browser && agent-browser install
-
+# Installed by Nix with its browser set up: no npm install, no `agent-browser install`
 # Core workflow
 agent-browser open https://example.com
 agent-browser snapshot -i          # Get elements with refs [ref=e1]
