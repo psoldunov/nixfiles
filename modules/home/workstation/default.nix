@@ -1,15 +1,16 @@
 # What the workstations (Whopper, BigMac, MacFlurry) share on top of ../
 # (which BigTasty imports too): the same SSH keys and hosts, CLI tools,
-# system scripts, Ghostty config, Claude Code MCP servers, agent-browser and
-# pi. Imported by hosts/whopper/home, hosts/bigmac/home and
-# hosts/macflurry/home. BigTasty
-# takes cli.nix, playwright.nix and agent-browser, plus Codex and pi, in
-# hosts/bigtasty/home/agents.nix.
+# system scripts, Ghostty config, Claude Code MCP servers, agent-browser,
+# global bun packages and pi. Imported by hosts/whopper/home,
+# hosts/bigmac/home and hosts/macflurry/home. BigTasty
+# takes cli.nix, playwright.nix, agent-browser and the bun packages, plus
+# Codex and pi, in hosts/bigtasty/home/agents.nix.
 # Platform differences are handled inside each module with
 # `pkgs.stdenv.hostPlatform.isDarwin`.
 {...}: {
   imports = [
     ../programs/agent-browser.nix
+    ../programs/bun.nix
     ./adguard.nix
     ./cli.nix
     ./ghostty.nix
