@@ -26,6 +26,8 @@
   # forever; a new build gets a new URL instead.
   themeVersion = lib.substring 11 12 "${theme}";
 in {
+  # No effect: the dashboard owns this tunnel's ingress (see the note in
+  # ../services-cloudflare.nix). MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS.
   services.cloudflared.tunnels."CFD_MAIN_TUNNEL".ingress = {
     "search.theswisscheese.com".service = "http://127.0.0.1:8791";
   };
