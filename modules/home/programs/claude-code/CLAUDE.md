@@ -343,7 +343,9 @@ the launcher's macOS Automation permission on first use. Moves and Trash
 stay disabled until account mailbox policy is configured. BigTasty imports
 `playwright.nix` alone (`hosts/bigtasty/home/agents.nix`) and gets only the
 headless `playwright` server: the Chrome-profile servers load where there is
-a Chrome, the Macs' cask or `programs.google-chrome`.
+a Chrome, the Macs' cask or `programs.google-chrome`. `rules/common/browser.md`
+sends visual reviews to the `agent-browser` CLI (`../agent-browser.nix`) and
+keeps these servers for the signed-in Chrome profiles and as a fallback.
 `enableMcpIntegration` feeds them to Claude Code. `figma-almost-always` and
 `figma-personal` are two remote Figma servers, one per Figma account.
 `linear-swiss-cheese` and `linear-almost-always` do the same for the two
