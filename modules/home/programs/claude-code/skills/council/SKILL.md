@@ -43,18 +43,26 @@ Pick each member's route by where you run:
 
 | You run in | Claude member | Codex member |
 | --- | --- | --- |
-| Ensemblr | child conversation | `codex exec` |
+| Ensemblr | child conversation | child conversation |
 | T3 Code (`delegate_task` available) | child thread | child thread |
 | Claude Code with the Agent tool | Agent tool, `model: "opus"` | `codex exec` |
 | Codex, pi, a plain shell | `claude -p` | `codex exec` |
 
-In Ensemblr, any member whose runtime appears in `allowedRuntimes` from
-`ensemblr_list_models` runs as a child conversation: model `opus` (or the
-named member's id from that list), `thinkingLevel: "high"`, and the brief as
-its prompt. Every other member uses its CLI. When a native route is refused
-(an Ensemblr leaf cannot spawn children), the Claude member uses `claude -p`.
-The Codex member falls back to pi when `codex` is missing or logged out
-(`codex login status`).
+In Ensemblr, both members run as child conversations, never as CLIs:
+Ensemblr refuses `codex exec`, `claude -p` and `pi -p` from an agent's shell,
+because the user can't see or steer an agent started that way. Read
+`ensemblr_list_models` and start each member with `ensemblr_start_conversation`:
+the Claude member on `opus` (or the named member's id), the Codex member on
+the newest `-sol` id among the models whose `runtime` is `codex` (the
+`~/.codex` lookup above is for the other routes), each with
+`thinkingLevel: "high"` and the brief as its prompt. When a member's runtime
+is missing from `allowedRuntimes` (cross-Harness delegation is off) or the
+start is refused (an Ensemblr Leaf cannot start Sessions), its seat is
+unreachable: report which seat and why, and stop. Tell the user they can
+allow delegation across Harnesses in Ensemblr's settings.
+
+Elsewhere, the Codex member falls back to pi when `codex` is missing or
+logged out (`codex login status`).
 
 In T3 Code, `orchestrator_capabilities` resolves both members: the latest
 Opus on the Claude provider, the latest Sol on the Codex provider. Start
