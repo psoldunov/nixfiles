@@ -198,11 +198,15 @@ small cost is a nit, whatever label it came with.
 - Out of scope or a nit: decline it in one line and list it as a follow-up.
 
 Keep a ledger: id, severity, outcome (`fixed`, `disagree`, `declined`) and the
-evidence. Re-run the checks after the fixes, then start a fresh round: both
-members review again, with the same brief plus the ledger and the diff since
-the last round. Ask them to report only on open ids and changed code, and to
-mark each old id `resolved` or `still open: <reason>`. Each full review pass
-by both members is one round.
+evidence. Re-run the checks after the fixes, then start a fresh round with
+fresh members: seat both again as in step 2, each as a new child conversation,
+Agent call, `delegate_task` or CLI run. Never send a follow-up to an earlier
+round's member or resume its session; a member that remembers its last
+review defends it instead of reading the change again. In Ensemblr, close the
+last round's tabs once you hold their replies. Brief the new members with the
+same brief plus the ledger and the diff since the last round. Ask them to
+report only on open ids and changed code, and to mark each old id `resolved`
+or `still open: <reason>`. Each full review pass by both members is one round.
 
 Fight scope creep. Repeated rounds pull the change wider; your job is to keep
 the scope where the intent put it.
