@@ -12,6 +12,8 @@
   secretName = name: "SSH_KEY_" + lib.toUpper (builtins.replaceStrings ["-"] ["_"] name);
   cloudflaredProxy = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
 in {
+  imports = [./git-ssh.nix];
+
   programs.ssh = {
     enable = true;
     # Opt out of HM's legacy default SSH config (future removal). Any
@@ -38,18 +40,9 @@ in {
     # every connection. It stays authorized on GitHub and Bigtasty as a spare.
     settings =
       {
-        "github.com" = {
-          HostName = "github.com";
-          IdentityFile = "~/.ssh/github";
-          User = "git";
-          AddKeysToAgent = "yes";
-        };
-
-        "gitlab.com" = {
-          IdentityFile = "~/.ssh/github";
-          AddKeysToAgent = "yes";
-          PreferredAuthentications = "publickey";
-        };
+        # Host, user and key are in ./git-ssh.nix, which BigTasty shares.
+        "github.com".AddKeysToAgent = "yes";
+        "gitlab.com".AddKeysToAgent = "yes";
 
         "ssh.getflywheel.com" = {
           IdentityFile = "~/.ssh/flywheel";

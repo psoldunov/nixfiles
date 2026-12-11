@@ -4,7 +4,31 @@
 # modules/home/darwin/packages.nix. Runtimes and toolchains are per host:
 # Whopper takes node, bun, deno and cargo from nixpkgs, the Macs from mise
 # and rustup.
-{pkgs, ...}: {
+#
+# glab reads the shared GitLab token from secrets/shared.yaml at run time, so
+# it works outside interactive shells too (git credential helpers, agents).
+# A GITLAB_TOKEN already in the environment wins. The token covers glab's API
+# calls only; git reaches gitlab.com over SSH, like github.com.
+{
+  config,
+  pkgs,
+  ...
+}: let
+  gitlabToken = config.sops.secrets.GITLAB_TOKEN.path;
+  glabWithToken = pkgs.symlinkJoin {
+    name = "glab";
+    paths = [pkgs.glab];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = ''
+      wrapProgram $out/bin/glab --run '
+        if [ -z "''${GITLAB_TOKEN-}" ] && [ -r ${gitlabToken} ]; then
+          export GITLAB_TOKEN="$(< ${gitlabToken})"
+        fi'
+    '';
+  };
+in {
+  sops.secrets.GITLAB_TOKEN.sopsFile = ../../../secrets/shared.yaml;
+
   home.packages = with pkgs; [
     # Shell
     bat
@@ -55,7 +79,7 @@
     cmake-format
     cmake-lint
     dive
-    glab
+    glabWithToken
     go
     neovim
     php
