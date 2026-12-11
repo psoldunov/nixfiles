@@ -3,13 +3,14 @@
 # Claude Code, its MCP servers, skills and rules already come from
 # ../../../modules/home on every host. Left out: Mailspring's MCP server and
 # Clokkr (desktop apps), Concierge (Whopper's), and the workstation SSH keys
-# (BigTasty has its own GitHub key).
+# other than ~/.ssh/github, the GitHub and GitLab key (git-ssh.nix).
 {...}: {
   imports = [
     ../../../modules/home/programs/agent-browser.nix
     # The shared global bun packages; BigTasty adds none of its own.
     ../../../modules/home/programs/bun.nix
     ../../../modules/home/workstation/cli.nix
+    ../../../modules/home/workstation/git-ssh.nix
     # Only the headless server: the Chrome-profile ones need a Chrome.
     ../../../modules/home/workstation/playwright.nix
   ];

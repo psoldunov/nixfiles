@@ -7,11 +7,10 @@
 #
 # glab reads the shared GitLab token from secrets/shared.yaml at run time, so
 # it works outside interactive shells too (git credential helpers, agents).
-# A GITLAB_TOKEN already in the environment wins. Git talks to gitlab.com over
-# HTTPS with that token, through glab's credential helper; no SSH key needed.
+# A GITLAB_TOKEN already in the environment wins. The token covers glab's API
+# calls only; git reaches gitlab.com over SSH, like github.com.
 {
   config,
-  lib,
   pkgs,
   ...
 }: let
@@ -29,18 +28,6 @@
   };
 in {
   sops.secrets.GITLAB_TOKEN.sopsFile = ../../../secrets/shared.yaml;
-
-  # The empty entry drops inherited helpers (the macOS keychain) for GitLab.
-  programs.git.settings.credential."https://gitlab.com".helper = [
-    ""
-    "!${glabWithToken}/bin/glab auth git-credential"
-  ];
-
-  # glab's config.yml is its own mutable file, so set the protocol in place.
-  home.activation.glabGitProtocol = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    run ${glabWithToken}/bin/glab config set --global git_protocol https
-    run ${glabWithToken}/bin/glab config set --global --host gitlab.com git_protocol https
-  '';
 
   home.packages = with pkgs; [
     # Shell
