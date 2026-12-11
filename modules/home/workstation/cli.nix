@@ -4,7 +4,44 @@
 # modules/home/darwin/packages.nix. Runtimes and toolchains are per host:
 # Whopper takes node, bun, deno and cargo from nixpkgs, the Macs from mise
 # and rustup.
-{pkgs, ...}: {
+#
+# glab reads the shared GitLab token from secrets/shared.yaml at run time, so
+# it works outside interactive shells too (git credential helpers, agents).
+# A GITLAB_TOKEN already in the environment wins. Git talks to gitlab.com over
+# HTTPS with that token, through glab's credential helper; no SSH key needed.
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  gitlabToken = config.sops.secrets.GITLAB_TOKEN.path;
+  glabWithToken = pkgs.symlinkJoin {
+    name = "glab";
+    paths = [pkgs.glab];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = ''
+      wrapProgram $out/bin/glab --run '
+        if [ -z "''${GITLAB_TOKEN-}" ] && [ -r ${gitlabToken} ]; then
+          export GITLAB_TOKEN="$(< ${gitlabToken})"
+        fi'
+    '';
+  };
+in {
+  sops.secrets.GITLAB_TOKEN.sopsFile = ../../../secrets/shared.yaml;
+
+  # The empty entry drops inherited helpers (the macOS keychain) for GitLab.
+  programs.git.settings.credential."https://gitlab.com".helper = [
+    ""
+    "!${glabWithToken}/bin/glab auth git-credential"
+  ];
+
+  # glab's config.yml is its own mutable file, so set the protocol in place.
+  home.activation.glabGitProtocol = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    run ${glabWithToken}/bin/glab config set --global git_protocol https
+    run ${glabWithToken}/bin/glab config set --global --host gitlab.com git_protocol https
+  '';
+
   home.packages = with pkgs; [
     # Shell
     bat
@@ -55,7 +92,7 @@
     cmake-format
     cmake-lint
     dive
-    glab
+    glabWithToken
     go
     neovim
     php
