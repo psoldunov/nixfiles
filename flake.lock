@@ -297,11 +297,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796921429,
-        "narHash": "sha256-KGEk5ObPbIyxhCbQgaQoDJcAPVkDa/OdfzSOGC641ik=",
+        "lastModified": 1797007400,
+        "narHash": "sha256-hGcWQZ7JPdGVyD0UkU5bJXMllhHYSCR2s7ZcgZxCOIk=",
         "owner": "ensemblr-hq",
         "repo": "ensemblr",
-        "rev": "72801d3b4a259bd801c572cebe573c5c77b4db8a",
+        "rev": "fc44776b436f156ae31f21f15f5a4762b70f0177",
         "type": "github"
       },
       "original": {
@@ -1477,11 +1477,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796550164,
-        "narHash": "sha256-CqgmieES50hqDzLeojKO5V8KXpXYAe8lugP0xra9w60=",
+        "lastModified": 1796995352,
+        "narHash": "sha256-Cdu4s2/L0aMC8zEMcL0YNqnSf/98zJkg1LKOS6oUnMw=",
         "owner": "psoldunov",
         "repo": "wye",
-        "rev": "fc6a66293ec1616151e5ce36e5e066d0b48ccee4",
+        "rev": "25901e121e524775f0865da12bd4151ecda86c66",
         "type": "github"
       },
       "original": {
