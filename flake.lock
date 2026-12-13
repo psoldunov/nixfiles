@@ -311,6 +311,23 @@
         "type": "github"
       }
     },
+    "ensemblr-factory": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797198829,
+        "narHash": "sha256-xXvwqHua+Tw0fBUMlCh/TMRCof7wrzp2yD3CzCubqz4=",
+        "owner": "psoldunov",
+        "repo": "ensemblr-factory",
+        "rev": "7196584bed0afb88df304d4f775b212717070ddf",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "psoldunov",
+        "ref": "master",
+        "repo": "ensemblr-factory",
+        "type": "gitlab"
+      }
+    },
     "ex-ussr-kinship-research": {
       "flake": false,
       "locked": {
@@ -1042,6 +1059,7 @@
         "deckmaster": "deckmaster",
         "disko": "disko",
         "ensemblr": "ensemblr",
+        "ensemblr-factory": "ensemblr-factory",
         "ex-ussr-kinship-research": "ex-ussr-kinship-research",
         "figma": "figma",
         "firecrawl-cli": "firecrawl-cli",
