@@ -146,6 +146,10 @@ in {
         insane-forms.url = "https://app.insaneforms.com/mcp";
         insane-forms-admin.url = "https://app.insaneforms.com/mcp/admin";
 
+        # Almost Always' CRM. OAuth (scope mcp:use, dynamic client
+        # registration): sign in through /mcp.
+        almost-always-crm.url = "https://crm.almostalways.dev/mcp";
+
         # BigTasty's SearXNG (hosts/bigtasty/modules/services/searxng.nix).
         # The Basic Auth login rides in the URL, which mcp-searxng accepts.
         searxng = mcpLaunchEnv "searxng" {
