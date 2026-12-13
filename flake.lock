@@ -172,11 +172,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796665052,
-        "narHash": "sha256-WbhcaCw4qtj4z3hYOtvBdtwg05NdviSMjBsuxfpbMyQ=",
+        "lastModified": 1797194798,
+        "narHash": "sha256-j6MpztDlLoOREI0a3KXVhz1E/akE/K5EV2TKaZwsw4w=",
         "owner": "psoldunov",
         "repo": "clokkr",
-        "rev": "8f82bf502ec1ffb90aa82813d5da343273b81bf8",
+        "rev": "f52dee53ea08913aab94ac2d9b11d95e14bc9f18",
         "type": "github"
       },
       "original": {
