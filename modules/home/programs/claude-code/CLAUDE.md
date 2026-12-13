@@ -385,6 +385,10 @@ Submission content. Its `admin` scope is granted only to an Admin with
 two-factor authentication on, and a token for one server does not work on the
 other. Both are OAuth only: sign in to each through `/mcp`.
 
+`almost-always-crm` is Almost Always' CRM (`https://crm.almostalways.dev/mcp`).
+OAuth only, with the `mcp:use` scope and dynamic client registration, so
+nothing goes in sops: sign in through `/mcp`.
+
 `searxng` is nixpkgs' `mcp-searxng` (stdio) pointed at BigTasty's SearXNG
 (`hosts/bigtasty/modules/services/searxng.nix`). `SEARXNG_URL`
 (`secrets/shared.yaml`) is `https://psoldunov:<password>@search.theswisscheese.com`;
