@@ -113,6 +113,11 @@ github.com/psoldunov/sanity-factory) builds a Next.js + Sanity site on
 psoldunov/sanity-starter from a Figma file or Linear ticket; its
 `scripts/preflight.sh` checks for `gh`, `bun`, `sanity`, `vercel` and
 `infisical` on `PATH`. Update with `nix flake update sanity-factory`.
+`ensemblr-factory` (gitlab.com/psoldunov/ensemblr-factory, public) is wired
+the same way from the `ensemblr-factory` input. It builds apps from a spec and
+maintains repos from labelled issues, as Ensemblr sessions; its skills run the
+committed `dist/cli.mjs` with `node` and call `gh`, `glab` and `git`. Update
+with `nix flake update ensemblr-factory`.
 The `impeccable` repo is a marketplace, so `settings.nix` points at its
 `plugin/` subdirectory.
 

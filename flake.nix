@@ -175,6 +175,11 @@
       flake = false;
     };
 
+    ensemblr-factory = {
+      url = "gitlab:psoldunov/ensemblr-factory/master";
+      flake = false;
+    };
+
     playwright-cli = {
       url = "github:microsoft/playwright-cli";
       flake = false;
