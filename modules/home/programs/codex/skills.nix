@@ -39,6 +39,7 @@ in {
         # Codex reads its agents/openai.yaml.
         unslop = "${inputs.unslop}/skills/unslop";
         linear-issue = local + "/linear-issue";
+        markup = local + "/markup";
         # Typed only: its agents/openai.yaml turns off implicit invocation.
         site-credit = local + "/site-credit";
         # The repo root is the skill; Codex reads its agents/openai.yaml too.
