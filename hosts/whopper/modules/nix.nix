@@ -5,8 +5,40 @@
 {
   config,
   inputs,
+  pkgs,
   ...
 }: {
+  # Runtime libraries for the generic Linux Chromium that Playwright
+  # downloads into ~/.cache/ms-playwright when a project's @playwright/test
+  # is newer than playwright-driver (see modules/home/workstation/playwright.nix).
+  # Without them it dies on `libglib-2.0.so.0: cannot open shared object`.
+  # The list mirrors the buildInputs of nixpkgs' playwright chromium.nix.
+  programs.nix-ld.libraries = with pkgs; [
+    alsa-lib
+    at-spi2-atk
+    atk
+    cairo
+    cups
+    dbus
+    expat
+    glib
+    libgbm
+    libGL
+    libxkbcommon
+    nspr
+    nss
+    pango
+    systemd
+    vulkan-loader
+    libx11
+    libxcb
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrandr
+  ];
+
   nix = {
     settings.nix-path = ["nixpkgs=${inputs.nixpkgs}"];
 
