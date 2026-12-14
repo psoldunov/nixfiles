@@ -8,8 +8,10 @@
 # that browser set. The session variables extend it to project-local npm
 # installs: @playwright/test in a project must match playwright-driver's
 # version (`playwright --version`), or Playwright looks for a browser
-# revision this path does not contain. macOS runs Playwright's own
-# downloads, so none of that applies there.
+# revision this path does not contain. A project on a newer version can
+# unset PLAYWRIGHT_BROWSERS_PATH and run `npx playwright install chromium`:
+# Whopper's nix-ld carries Chromium's libraries (hosts/whopper/modules/nix.nix).
+# macOS runs Playwright's own downloads, so none of that applies there.
 {
   config,
   lib,
