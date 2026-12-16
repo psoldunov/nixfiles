@@ -40,6 +40,7 @@
     ryubing
     picard
     telegram-desktop
+    thunderbird
     slack
     protonup-qt
     protonup-ng
