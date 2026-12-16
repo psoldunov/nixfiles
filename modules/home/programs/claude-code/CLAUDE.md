@@ -394,6 +394,11 @@ other. Both are OAuth only: sign in to each through `/mcp`.
 OAuth only, with the `mcp:use` scope and dynamic client registration, so
 nothing goes in sops: sign in through `/mcp`.
 
+`kaneo` is Almost Always' Kaneo project management
+(`https://kaneo.almostalways.dev/api/mcp`; the site root's `/mcp` is the web
+app, not the server). OAuth only, with dynamic client registration and PKCE,
+so nothing goes in sops: sign in through `/mcp`.
+
 `searxng` is nixpkgs' `mcp-searxng` (stdio) pointed at BigTasty's SearXNG
 (`hosts/bigtasty/modules/services/searxng.nix`). `SEARXNG_URL`
 (`secrets/shared.yaml`) is `https://psoldunov:<password>@search.theswisscheese.com`;

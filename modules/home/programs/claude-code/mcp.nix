@@ -150,6 +150,10 @@ in {
         # registration): sign in through /mcp.
         almost-always-crm.url = "https://crm.almostalways.dev/mcp";
 
+        # Almost Always' Kaneo (project management). OAuth (dynamic client
+        # registration, PKCE): sign in through /mcp.
+        kaneo.url = "https://kaneo.almostalways.dev/api/mcp";
+
         # BigTasty's SearXNG (hosts/bigtasty/modules/services/searxng.nix).
         # The Basic Auth login rides in the URL, which mcp-searxng accepts.
         searxng = mcpLaunchEnv "searxng" {
