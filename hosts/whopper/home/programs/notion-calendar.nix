@@ -4,9 +4,9 @@
 # `nix flake update notion-calendar`.
 #
 # The package is unfree, but the flake's `packages` output allows it on its
-# own, so no allowUnfree entry is needed here. The cron:// handler and the
-# .ics default live in hosts/whopper/mime-defaults.nix; sign-in through the
-# browser needs the handler.
+# own, so no allowUnfree entry is needed here. The cron:// handler lives in
+# hosts/whopper/mime-defaults.nix; sign-in through the browser needs it.
+# Thunderbird holds the .ics default.
 #
 # Started at login in the background: --start-hidden starts it in the tray.
 #

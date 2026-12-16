@@ -32,9 +32,10 @@
   # Plasma autostarts, and opens TCP/UDP 1714-1764 for discovery and transfers.
   programs.kdeconnect.enable = true;
 
-  # Mailspring handles mail and calendar (replaces KDE PIM). It keeps account
-  # secrets in the Secret Service, which KWallet provides here (see below).
-  # overlays/mailspring keeps its sounds from crashing the window.
+  # Mailspring stays installed beside Thunderbird (home/packages.nix), which
+  # mime-defaults.nix makes the default mail and calendar client. Mailspring
+  # keeps account secrets in the Secret Service, which KWallet provides here
+  # (see below). overlays/mailspring keeps its sounds from crashing the window.
   environment.systemPackages = [pkgs.mailspring];
 
   # The plasma6 module turns programs.kde-pim on with mkDefault, which installs

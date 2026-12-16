@@ -13,8 +13,10 @@ let
   # desktop entry claims only the http and https schemes, so local HTML files
   # and the other browser schemes stay with Zen.
   linkPicker = "dev.soldunov.wye.desktop";
-  # Mailspring comes from modules/desktop-environment.nix.
-  mail = "Mailspring.desktop";
+  # Thunderbird comes from home/packages.nix and takes mail, calendar invites
+  # and contacts. Mailspring stays installed beside it
+  # (modules/desktop-environment.nix) but holds no default.
+  mail = "thunderbird.desktop";
   editor = "code.desktop";
   imageViewer = "org.kde.gwenview.desktop";
   videoPlayer = "mpv.desktop";
@@ -24,7 +26,7 @@ let
   spotify = "spotify.desktop";
   telegram = "org.telegram.desktop.desktop";
   # Notion Calendar comes from home/programs/notion-calendar.nix.
-  calendar = "notion-calendar.desktop";
+  notionCalendar = "notion-calendar.desktop";
 
   # Map every MIME type in `types` to the same handler.
   handledBy = handler: types:
@@ -50,16 +52,18 @@ in
     "x-scheme-handler/http"
     "x-scheme-handler/https"
   ]
-  # Mailspring takes only the mailto scheme. Single .eml files, feeds and the
-  # news and webcal schemes have no default.
+  # Thunderbird takes the mailto scheme, single .eml files, .ics and .vcs
+  # invites and .vcf contacts. Feeds and the news and webcal schemes have no
+  # default.
   // handledBy mail [
     "x-scheme-handler/mailto"
-  ]
-  # .ics and .vcs files open in Notion Calendar. cron:// carries its sign-in
-  # back from the browser.
-  // handledBy calendar [
+    "message/rfc822"
     "text/calendar"
     "text/x-vcalendar"
+    "text/vcard"
+  ]
+  # cron:// carries Notion Calendar's sign-in back from the browser.
+  // handledBy notionCalendar [
     "x-scheme-handler/cron"
   ]
   // handledBy imageViewer [
