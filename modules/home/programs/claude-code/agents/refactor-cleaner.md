@@ -40,8 +40,9 @@ For each item to remove:
 ### 3. Remove Safely
 - Start with SAFE items only
 - Remove one category at a time: deps -> exports -> files -> duplicates
-- Run tests after each batch
+- Type-check after each batch, and run the targeted tests for the code it touched
 - Commit after each batch
+- Run the full suite once, after the last batch
 
 ### 4. Consolidate Duplicates
 - Find duplicate components/utilities
