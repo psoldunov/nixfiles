@@ -20,14 +20,18 @@ The Feature Implementation Workflow describes the development pipeline: research
 
 2. **TDD Approach**
    - Call the Skill tool with `tdd` and follow its red → green loop
-   - Verify 80%+ coverage
+   - Run targeted tests only (see [testing.md](./testing.md))
 
 3. **Code Review**
    - Use **code-reviewer** agent immediately after writing code
    - Address CRITICAL and HIGH issues
    - Fix MEDIUM issues when possible
 
-4. **Commit & Push**
+4. **Final Test Run**
+   - Once reviews and fixes are done: the sign-off check or full suite, once
+   - Verify 80%+ coverage from that run
+
+5. **Commit & Push**
    - Detailed commit messages
    - Follow conventional commits format
    - See [git-workflow.md](./git-workflow.md) for commit message format and PR process
