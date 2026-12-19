@@ -16,6 +16,7 @@ final: prev: let
     "18.24.6" = "sha256-dWt9L4y5GdKYiOpSsvsZq6ku1S3bykVoOQiMzGMlf1s=";
     "18.24.8" = "sha256-HDO7Zyzwnuz1lVeK0xNuQVo+VOs03pIkf2N9H6nq5og=";
     "18.26.0" = "sha256-0zlRbtYepVCwv9PFN29U0bM6dqrao6+4SFcguavdHJc=";
+    "18.28.0" = "sha256-XNc1+FIqICJJs3FwfasJvXhmnFV/rGwxNgh4/nqGHDQ=";
   };
   newest = lib.last (lib.sort lib.versionOlder (lib.attrNames hashes));
   version =

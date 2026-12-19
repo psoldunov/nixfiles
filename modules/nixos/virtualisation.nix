@@ -38,6 +38,14 @@
     lib.mapAttrs' (_: c: lib.nameValuePair c.serviceName {serviceConfig.Restart = lib.mkForce "always";})
     config.virtualisation.oci-containers.containers
     // {
+      # A systemd bump changes machined's unit, and switch-to-configuration
+      # then stops machined and its socket and starts only the socket. If
+      # libvirtd starts first, it pulls machined in and the socket refuses to
+      # listen ("Socket service systemd-machined.service already active"), so
+      # the switch exits 4 (BigKing, 2026-12-19). Restarting machined in place
+      # leaves the socket alone, as nixpkgs does for journald.
+      systemd-machined.stopIfChanged = false;
+
       # Watchtower's cleanup only drops the image it just replaced. Images left
       # behind any other way (a container dropped from the config, a pinned tag
       # bumped) pile up, so prune every image no container uses once a day, an

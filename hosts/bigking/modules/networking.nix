@@ -1,4 +1,8 @@
-{...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   # Fixed names for the two RTL8125 ports (lan0 was eth0 under ADM), so the
   # bond does not depend on the names the kernel picks.
   systemd.network.links = {
@@ -50,6 +54,16 @@
       allowedUDPPorts = [111 2049 4000 4001 4002];
     };
   };
+
+  # nixpkgs gives each bond slave a network-addresses-<slave> unit that runs
+  # `ip link set <slave> up`. When a switch restarts those units while
+  # bond0-netdev re-creates the bond (any iproute2 or systemd bump), the up
+  # lands between the bond script's `down` and `master`, the enslave fails
+  # with "Device can not be enslaved while up" and the switch exits 4
+  # (2026-12-19). The slaves carry no addresses, so a switch leaves them be.
+  systemd.services = lib.genAttrs (map (i: "network-addresses-${i}") config.networking.bonds.bond0.interfaces) (_: {
+    restartIfChanged = false;
+  });
 
   # openssh enable + AllowUsers live in modules/nixos/openssh.nix.
   services.openssh.settings = {
