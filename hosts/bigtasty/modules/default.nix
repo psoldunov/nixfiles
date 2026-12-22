@@ -29,6 +29,7 @@
     ./services/concierge-server.nix
     ./services/immich.nix
     ./services/infisical.nix
+    ./services/marklayer
     ./services/media-audio-fix
     ./services/n8n.nix
     ./services/nocodb.nix

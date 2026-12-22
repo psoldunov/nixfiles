@@ -34,6 +34,7 @@
       "immich.theswisscheese.com"
       "homeassistant.theswisscheese.com"
       "cal.theswisscheese.com"
+      "marklayer.theswisscheese.com"
     ];
   };
 }

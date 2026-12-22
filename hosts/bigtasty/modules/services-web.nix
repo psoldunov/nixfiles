@@ -188,6 +188,29 @@ in {
           extraConfig = "default_type text/html;";
         };
       };
+      # Public, so share links work for anyone. Uploads stop at 25 MB in the app.
+      "marklayer.theswisscheese.com" = {
+        forceSSL = true;
+        enableACME = true;
+        extraConfig = ''
+          client_max_body_size 30M;
+        '';
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:3011";
+          proxyWebsockets = true;
+          recommendedProxySettings = true;
+          # Miniflare trusts these from any client. They pick another worker or
+          # rewrite the URL past the block below; an empty value drops them.
+          extraConfig = ''
+            proxy_set_header MF-Route-Override "";
+            proxy_set_header MF-Original-URL "";
+            proxy_set_header MF-Proxy-Shared-Secret "";
+            proxy_set_header MF-CF-Blob "";
+          '';
+        };
+        # Miniflare's development endpoints.
+        locations."~* ^/(cdn-cgi|__cf_local)(/|$)".return = "404";
+      };
     };
   };
 
@@ -256,6 +279,12 @@ in {
         # Wait on Cloudflare's own nameservers instead, which are what Let's
         # Encrypt checks. Not in `defaults`: lego flags are part of each
         # cert's state hash, so that would reissue every certificate.
+        extraLegoFlags = ["--dns.propagation.disable-rns"];
+      };
+      "marklayer.theswisscheese.com" = {
+        webroot = null;
+        dnsProvider = "cloudflare";
+        # Same negative-cache race as cal's.
         extraLegoFlags = ["--dns.propagation.disable-rns"];
       };
     };

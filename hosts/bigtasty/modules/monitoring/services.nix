@@ -34,6 +34,7 @@ in [
   (web "vaultwarden" 8222 "vaultwarden")
   (web "search" 8790 "searx")
   (web "cal" 3010 "docker-cal-diy")
+  (web "marklayer" 3011 "docker-marklayer")
   (
     (web "plex" 32400 "plex")
     // {
