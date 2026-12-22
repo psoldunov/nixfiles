@@ -1,0 +1,17 @@
+# Tinyauth, the login screen at auth.theswisscheese.com for public apps that
+# have no login of their own. An app opts in through nginx's auth_request
+# (marklayer in ../services-web.nix); one login lasts a day across all of them.
+{config, ...}: {
+  services.tinyauth = {
+    enable = true;
+    # TINYAUTH_AUTH_USERS=<name>:<bcrypt hash>, comma-separated for more people.
+    environmentFile = config.sops.secrets.TINYAUTH_ENV.path;
+    settings = {
+      APPURL = "https://auth.theswisscheese.com";
+      SERVER_ADDRESS = "127.0.0.1";
+      SERVER_PORT = 3012;
+      AUTH_SECURECOOKIE = true;
+      AUTH_TRUSTEDPROXIES = "127.0.0.1";
+    };
+  };
+}

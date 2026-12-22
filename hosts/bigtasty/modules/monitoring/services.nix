@@ -35,6 +35,7 @@ in [
   (web "search" 8790 "searx")
   (web "cal" 3010 "docker-cal-diy")
   (web "marklayer" 3011 "docker-marklayer")
+  (web "auth" 3012 "tinyauth")
   (
     (web "plex" 32400 "plex")
     // {

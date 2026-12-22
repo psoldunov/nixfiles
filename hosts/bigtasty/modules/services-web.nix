@@ -188,7 +188,18 @@ in {
           extraConfig = "default_type text/html;";
         };
       };
-      # Public, so share links work for anyone. Uploads stop at 25 MB in the app.
+      # The login screen (./services/tinyauth.nix).
+      "auth.theswisscheese.com" = {
+        forceSSL = true;
+        enableACME = true;
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:3012";
+          recommendedProxySettings = true;
+        };
+      };
+      # Behind the login screen, share links included: a board loads its page
+      # through /proxy, which would let strangers browse from the home IP.
+      # Uploads stop at 25 MB in the app.
       "marklayer.theswisscheese.com" = {
         forceSSL = true;
         enableACME = true;
@@ -202,10 +213,29 @@ in {
           # Miniflare trusts these from any client. They pick another worker or
           # rewrite the URL past the block below; an empty value drops them.
           extraConfig = ''
+            auth_request /_auth;
+            auth_request_set $login_url $upstream_http_x_tinyauth_location;
+            error_page 401 =302 $login_url;
             proxy_set_header MF-Route-Override "";
             proxy_set_header MF-Original-URL "";
             proxy_set_header MF-Proxy-Shared-Secret "";
             proxy_set_header MF-CF-Blob "";
+          '';
+        };
+        locations."= /_auth" = {
+          proxyPass = "http://127.0.0.1:3012/api/auth/nginx";
+          # Not the recommended headers: Tinyauth takes the URL from
+          # X-Original-URL and answers 400 when X-Forwarded-Host or
+          # X-Forwarded-Uri comes with it.
+          extraConfig = ''
+            internal;
+            proxy_pass_request_body off;
+            proxy_set_header Content-Length "";
+            proxy_set_header Host $host;
+            proxy_set_header X-Original-URL $scheme://$host$request_uri;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Host "";
+            proxy_set_header X-Forwarded-Uri "";
           '';
         };
         # Miniflare's development endpoints.
@@ -282,6 +312,12 @@ in {
         extraLegoFlags = ["--dns.propagation.disable-rns"];
       };
       "marklayer.theswisscheese.com" = {
+        webroot = null;
+        dnsProvider = "cloudflare";
+        # Same negative-cache race as cal's.
+        extraLegoFlags = ["--dns.propagation.disable-rns"];
+      };
+      "auth.theswisscheese.com" = {
         webroot = null;
         dnsProvider = "cloudflare";
         # Same negative-cache race as cal's.

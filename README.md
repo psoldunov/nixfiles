@@ -117,8 +117,8 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 | GPU | Intel iGPU (intel-media-driver, Quick Sync, VAAPI) |
 | Storage | mdadm RAID array mounted at `/RAID`, NFS mounts `/mnt/{Media,Backup}` |
 | Network | static IP `10.24.24.2` (`enp8s0`), openssh (`AllowUsers psoldunov`) |
-| Services | jellyfin, plex, sonarr/radarr/lidarr/prowlarr/seerr, flaresolverr, uptime-kuma, immich, paperless, vaultwarden, infisical, nocodb, n8n, syncthing, sotf-server, concierge-server (Concierge's Sync server), cal-diy (scheduling, see [cal.diy](#caldiy)), marklayer (webpage annotation, see [MarkLayer](#marklayer)), searx (SearXNG web search for agents, behind Basic Auth) |
-| Reverse proxy | nginx vhosts with Cloudflare DNS-01 ACME for `*.theswisscheese.com`. The UniFi port forward sends WAN 80/443 here from Cloudflare's IP ranges only. Kuma, Jellyfin, Immich, Home Assistant, cal.diy and MarkLayer are public through Cloudflare. The \*arr apps, Jellyseerr, Homarr, Portainer, Syncthing and the dashboard take LAN, loopback and Docker peers only ([nginx-lan-only.nix](hosts/bigtasty/modules/nginx-lan-only.nix)). A catch-all vhost refuses the bare IP and unknown names |
+| Services | jellyfin, plex, sonarr/radarr/lidarr/prowlarr/seerr, flaresolverr, uptime-kuma, immich, paperless, vaultwarden, infisical, nocodb, n8n, syncthing, sotf-server, concierge-server (Concierge's Sync server), cal-diy (scheduling, see [cal.diy](#caldiy)), marklayer (webpage annotation, see [MarkLayer](#marklayer)), tinyauth (login screen for apps without one), searx (SearXNG web search for agents, behind Basic Auth) |
+| Reverse proxy | nginx vhosts with Cloudflare DNS-01 ACME for `*.theswisscheese.com`. The UniFi port forward sends WAN 80/443 here from Cloudflare's IP ranges only. Kuma, Jellyfin, Immich, Home Assistant, cal.diy, MarkLayer and its login screen (`auth.theswisscheese.com`) are public through Cloudflare. The \*arr apps, Jellyseerr, Homarr, Portainer, Syncthing and the dashboard take LAN, loopback and Docker peers only ([nginx-lan-only.nix](hosts/bigtasty/modules/nginx-lan-only.nix)). A catch-all vhost refuses the bare IP and unknown names |
 | Tunnels | `services.cloudflared` tunnel `CFD_MAIN_TUNNEL` (remotely managed: public hostnames live on the Cloudflare side, and the modules' `ingress` entries have no effect; MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS through the `cloudflare-api` server), `services.cloudflare-dyndns` syncing DNS records |
 | Docker | `oci-containers`: slskd, transmission, homeassistant, portainer-ce, homarr (+ watchtower from the shared baseline). Networks created by `systemd.services.docker-networks` (After=docker.service), which also removes unused ones |
 | File sharing | `services.nfs.server` exports `/export/{transmission,slskd,Paperless,Files,Documents}`, Samba/samba-wsdd + Netatalk for AFP |
@@ -283,7 +283,7 @@ Per-host roles passed to modules through `specialArgs`. PiHome has none. The rol
 | `services-misc.nix` | gnupg agent |
 | `virtualisation.nix` | Host `oci-containers`, transmission restart policy, `systemd.services.docker-networks` oneshot creating immich-/paperless-/nocodb-/infisical-/cal-diy-network |
 | `sops.nix` | sops secrets for env files referenced by docker containers + ACME |
-| `services/` | Pre-extracted service modules: `immich`, `paperless`, `syncthing`, `sotf-server`, `n8n`, `nocodb`, `vaultwarden`, `infisical`, `concierge-server`, `cal-diy`, `marklayer`, `searxng` |
+| `services/` | Pre-extracted service modules: `immich`, `paperless`, `syncthing`, `sotf-server`, `n8n`, `nocodb`, `vaultwarden`, `infisical`, `concierge-server`, `cal-diy`, `marklayer`, `searxng`, `tinyauth` |
 | `services/media-audio-fix/` | Nightly job (01:00) that rewrites audio in `/mnt/Media` for the LG C2, which can't decode DTS. DTS tracks become AC3, and audio that isn't English, Russian or the title's original language (from Sonarr/Radarr) is dropped. It only touches files that need a change and starts no new file after 07:30. Preview with `media-audio-fix --dry-run`; add `--sonarr-config` and `--radarr-config` to include the language drops |
 
 `sharesSync` and `immichSync` run hourly, starting 10 and 5 minutes after boot respectively. Both require their source filesystem and `/mnt/Backup` to be mounted. They mirror deletions too, so they do not replace a versioned backup. Immich's live PostgreSQL directory is excluded; the job checks for a non-empty, gzip-intact database dump less than 48 hours old in the NAS copy of `uploads/backups`. That check does not prove a restore works. Any old raw PostgreSQL copy on the NAS is left untouched.
@@ -310,13 +310,21 @@ After the first login, change the password in Settings > Security > Password and
 
 Upstream supports Cloudflare Workers only and publishes no server image. The `marklayer-image` oneshot builds `localhost/marklayer:<tag>` on BigTasty from the commit pinned in the module, and [server.mjs](hosts/bigtasty/modules/services/marklayer/server.mjs) runs it in Miniflare, Cloudflare's local Workers runtime. To update, change `rev` and `hash`, then check that a board still opens. Voice-note transcripts need Workers AI and don't work here.
 
-Anyone can open the site, and it loads whatever URL a visitor types from the home connection. Three limits keep visitors out of the LAN:
+Every page, share links included, asks for a login at https://auth.theswisscheese.com/ first. [Tinyauth](https://tinyauth.app) serves that screen ([services/tinyauth.nix](hosts/bigtasty/modules/services/tinyauth.nix)) and nginx checks each request with it. The username is `philipp`. Read the password from the checkout:
+
+```sh
+sops -d --extract '["TINYAUTH_PASSWORD"]' secrets/bigtasty.yaml
+```
+
+To add a person, make a hash with `mkpasswd -m bcrypt` and append `,<name>:<hash>` to `TINYAUTH_AUTH_USERS` in the `TINYAUTH_ENV` secret. A login lasts a day. An AI agent that uses a board's MCP address has to send the same username and password as Basic auth.
+
+MarkLayer loads whatever URL a user types from the home connection. Three limits keep that away from the LAN:
 
 - The worker can only connect to public addresses, checked after DNS resolution, so a public name that points at `10.24.24.0/24` fails.
 - It can only use ports 80 and 443, because the router's own services also answer on the WAN IP from inside.
 - nginx drops the `MF-*` headers Miniflare trusts and returns 404 for its development endpoints under `/cdn-cgi/` and `/__cf_local/`.
 
-Boards and uploads are deleted 90 days after their last view. Sign-in links go through Resend as `marklayer@theswisscheese.com`, using the key in `CONCIERGE_SMTP_PASSWORD`. The Chrome extension from the store saves to marklayer.app, not to this server.
+Boards and uploads are deleted 90 days after their last view. MarkLayer's own sign-in links, for its dashboard, go through Resend as `marklayer@theswisscheese.com`, using the key in `CONCIERGE_SMTP_PASSWORD`. The Chrome extension from the store saves to marklayer.app, not to this server.
 
 ## BigKing modules
 

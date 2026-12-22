@@ -37,6 +37,7 @@
     ./services/searxng.nix
     ./services/sotf-server.nix
     ./services/syncthing.nix
+    ./services/tinyauth.nix
     ./services/vaultwarden.nix
   ];
 }

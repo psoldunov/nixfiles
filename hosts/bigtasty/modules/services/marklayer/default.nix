@@ -1,6 +1,7 @@
-# MarkLayer, a webpage annotator with shared boards, public at
-# marklayer.theswisscheese.com. nginx proxies it (../../services-web.nix) and
-# cloudflare-dyndns keeps its record (../../services-cloudflare.nix).
+# MarkLayer, a webpage annotator with shared boards, at
+# marklayer.theswisscheese.com. nginx proxies it behind the login screen
+# (../../services-web.nix, ../tinyauth.nix) and cloudflare-dyndns keeps its
+# record (../../services-cloudflare.nix).
 #
 # Upstream runs it on Cloudflare Workers only and publishes no server image, so
 # marklayer-image builds one from a pinned commit and ./server.mjs runs the
