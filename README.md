@@ -310,10 +310,11 @@ After the first login, change the password in Settings > Security > Password and
 
 Upstream supports Cloudflare Workers only and publishes no server image. The `marklayer-image` oneshot builds `localhost/marklayer:<tag>` on BigTasty from the commit pinned in the module, and [server.mjs](hosts/bigtasty/modules/services/marklayer/server.mjs) runs it in Miniflare, Cloudflare's local Workers runtime. To update, change `rev` and `hash`, then check that a board still opens. Voice-note transcripts need Workers AI and don't work here.
 
-Every page, share links included, asks for a login at https://auth.theswisscheese.com/ first. [Tinyauth](https://tinyauth.app) serves that screen ([services/tinyauth.nix](hosts/bigtasty/modules/services/tinyauth.nix)) and nginx checks each request with it. The username is `philipp`. Read the password from the checkout:
+Every page, share links included, asks for a login at https://auth.theswisscheese.com/ first. [Tinyauth](https://tinyauth.app) serves that screen ([services/tinyauth.nix](hosts/bigtasty/modules/services/tinyauth.nix)) and nginx checks each request with it. There are two accounts: `philipp`, and `guest` to hand to clients. MarkLayer treats them the same. Read the passwords from the checkout:
 
 ```sh
-sops -d --extract '["TINYAUTH_PASSWORD"]' secrets/bigtasty.yaml
+sops -d --extract '["TINYAUTH_PASSWORD"]' secrets/bigtasty.yaml        # philipp
+sops -d --extract '["TINYAUTH_GUEST_PASSWORD"]' secrets/bigtasty.yaml  # guest
 ```
 
 To add a person, make a hash with `mkpasswd -m bcrypt` and append `,<name>:<hash>` to `TINYAUTH_AUTH_USERS` in the `TINYAUTH_ENV` secret. A login lasts a day. An AI agent that uses a board's MCP address has to send the same username and password as Basic auth.

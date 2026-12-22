@@ -4,7 +4,9 @@
 {config, ...}: {
   services.tinyauth = {
     enable = true;
-    # TINYAUTH_AUTH_USERS=<name>:<bcrypt hash>, comma-separated for more people.
+    # TINYAUTH_AUTH_USERS=<name>:<bcrypt hash>, comma-separated: philipp, and
+    # guest for clients. Every user gets into every app behind this screen, so
+    # before adding a private one, block guest there: APPS_<app>_USERS_BLOCK.
     environmentFile = config.sops.secrets.TINYAUTH_ENV.path;
     settings = {
       APPURL = "https://auth.theswisscheese.com";
