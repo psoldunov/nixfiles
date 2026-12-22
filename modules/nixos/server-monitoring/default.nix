@@ -47,6 +47,7 @@
       "vaultwarden"
       "concierge-server"
       "searx"
+      "tinyauth"
       "grafana"
       "prometheus"
       "prometheus-blackbox-exporter"

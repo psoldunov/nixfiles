@@ -29,6 +29,7 @@
     ./services/concierge-server.nix
     ./services/immich.nix
     ./services/infisical.nix
+    ./services/marklayer
     ./services/media-audio-fix
     ./services/n8n.nix
     ./services/nocodb.nix
@@ -36,6 +37,7 @@
     ./services/searxng.nix
     ./services/sotf-server.nix
     ./services/syncthing.nix
+    ./services/tinyauth.nix
     ./services/vaultwarden.nix
   ];
 }

@@ -41,6 +41,10 @@
         # would keep the old environment until something else restarted it.
         restartUnits = ["docker-cal-diy.service"];
       };
+      # The logins behind ./services/tinyauth.nix. TINYAUTH_PASSWORD (philipp)
+      # and TINYAUTH_GUEST_PASSWORD (guest) in the same file are their passwords
+      # in clear, for people; no host installs them.
+      TINYAUTH_ENV.restartUnits = ["tinyauth.service"];
       # Resend API key; concierge-server reads it via LoadCredential, as root.
       CONCIERGE_SMTP_PASSWORD = {};
       # SEARXNG_SECRET=..., SearXNG's secret_key (./services/searxng.nix).
