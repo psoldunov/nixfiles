@@ -218,6 +218,8 @@
     gdb
     winetricks
     cabextract
+    # Ark's RAR plugin runs this; without it Ark refuses .rar files.
+    unrar
     idevicerestore
     killall
     sbctl
