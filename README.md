@@ -231,7 +231,7 @@ Per-host roles passed to modules through `specialArgs`. PiHome has none. The rol
 | `boot.nix` | systemd-boot (`configurationLimit = 10`), EFI variables, swraid + mdadm `MAILADDR` |
 | `locale.nix` | `Asia/Nicosia`, `en_US.UTF-8` with metric `LC_MEASUREMENT` and `en_GB` time |
 | `nix.nix` | flakes, `auto-optimise-store`, `trusted-users = ["psoldunov"]`, allowUnfree/Insecure/Broken, nix-ld, `stateVersion` |
-| `overlays.nix` | `overlays/claude-code` (Claude Code from Anthropic's `latest` channel), `overlays/codex` (codex from upstream's prebuilt release package, pinned by `update_codex`) and `overlays/aggregate-modules.nix` (see [Upstream workarounds](#upstream-workarounds)) |
+| `overlays.nix` | `overlays/claude-code` (Claude Code from Anthropic's `latest` channel), `overlays/codex` (codex from upstream's prebuilt release package, pinned by `update_codex`), `overlays/bun.nix` (bun 1.5.0 until nixpkgs ships it) and `overlays/aggregate-modules.nix` (see [Upstream workarounds](#upstream-workarounds)) |
 | `openssh.nix` | openssh with `AllowUsers psoldunov` |
 | `users.nix` | `psoldunov` account (wheel/docker/libvirtd/video) |
 | `shell.nix` | zsh as the login shell, fish installed too |
