@@ -11,6 +11,7 @@
     (import ../../../overlays/duckstation)
     (import ../../../overlays/motrix)
     (import ../../../overlays/pi-coding-agent)
+    (import ../../../overlays/bun.nix)
     (import ../../../overlays/bambu-studio.nix)
     (import ../../../overlays/periphery.nix)
     (import ../../../overlays/solaar.nix {src = inputs.solaar;})

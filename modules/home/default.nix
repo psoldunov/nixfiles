@@ -1,4 +1,5 @@
-# Shared home-manager modules. Imported by every host.
+# Shared home-manager modules, dev tools included. Imported by Whopper,
+# BigTasty and the Macs; BigKing and ShackStack take only ./shell.
 {...}: {
   imports = [
     ./git/git.nix
