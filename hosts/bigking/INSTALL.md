@@ -73,15 +73,6 @@ Samba keeps its own password database:
 sudo smbpasswd -a psoldunov
 ```
 
-Home-manager decrypts `SHELL_SECRETS` with the age key, which has to be copied over once, from Whopper:
-
-```sh
-ssh psoldunov@10.24.24.3 mkdir -p .config/sops/age
-scp ~/.config/sops/age/keys.txt psoldunov@10.24.24.3:.config/sops/age/keys.txt
-```
-
-The next rebuild picks it up.
-
 If an NFS mount on BigTasty or Whopper reports `Stale file handle`, unmount and mount it again. If a Mac stops backing up, choose the Time Machine share on BigKing again in its Time Machine settings; macOS offers to keep using the existing backup.
 
 ## 6. Check the front panel

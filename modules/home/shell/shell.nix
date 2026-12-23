@@ -33,8 +33,6 @@ in {
       PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe pkgs.prisma-engines_7;
     };
 
-  programs.lazygit.enable = true;
-
   programs.fish = {
     enable = true;
     shellAliases = {

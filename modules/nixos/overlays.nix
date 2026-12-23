@@ -5,6 +5,5 @@
     (import ../../overlays/claude-code)
     (import ../../overlays/aggregate-modules.nix)
     (import ../../overlays/codex)
-    (import ../../overlays/bun.nix)
   ];
 }

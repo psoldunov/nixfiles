@@ -12,7 +12,7 @@ Personal NixOS, nix-darwin and home-manager configuration. Multi-host flake, sin
 | **BigMac** | Workstation | Apple silicon Mac on macOS, managed by nix-darwin, GUI apps from Homebrew |
 | **MacFlurry** | Laptop | MacBook Pro (M1 Pro) on Wi-Fi, managed by nix-darwin like BigMac, with a smaller app set |
 
-Whopper, BigTasty, BigKing and ShackStack share a NixOS baseline (`modules/nixos/`: boot loader, locale, nix settings, users, login shell, openssh, sops, docker/libvirt). ShackStack turns docker and libvirt off. PiHome takes nothing from it. BigMac and MacFlurry share a nix-darwin baseline (`modules/darwin/`: nix settings, overlays, sops, login shell, sudo, and the Homebrew apps both Macs get). Every host shares a set of home-manager modules (`shell`, `git`, `nix-index`, `sops`, Claude Code and pi config), except PiHome, which has no Home Manager at all, and ShackStack, which gets `shell`, fastfetch and its own Plasma settings. Whopper and the two Macs also share `modules/home/workstation/`, so their shell, SSH, Claude Code and pi setups match: the same SSH keys and hosts, CLI tools, system scripts, Ghostty config, Playwright and Mailspring MCP servers, and pi. BigTasty imports the agent parts: the CLI tools, the headless Playwright server, Codex and pi ([agents.nix](hosts/bigtasty/home/agents.nix)). Everything else is host-scoped.
+Whopper, BigTasty, BigKing and ShackStack share a NixOS baseline (`modules/nixos/`: boot loader, locale, nix settings, users, login shell, openssh, sops, docker/libvirt). ShackStack turns docker and libvirt off. PiHome takes nothing from it. BigMac and MacFlurry share a nix-darwin baseline (`modules/darwin/`: nix settings, overlays, sops, login shell, sudo, and the Homebrew apps both Macs get). Every host shares a set of home-manager modules (`shell`, `git`, `nix-index`, `sops`, Claude Code and pi config), except PiHome, which has no Home Manager at all, BigKing, which gets only `shell` and fastfetch, and ShackStack, which gets those two and its own Plasma settings. Whopper and the two Macs also share `modules/home/workstation/`, so their shell, SSH, Claude Code and pi setups match: the same SSH keys and hosts, CLI tools, system scripts, Ghostty config, Playwright and Mailspring MCP servers, and pi. BigTasty imports the agent parts: the CLI tools, the headless Playwright server, Codex and pi ([agents.nix](hosts/bigtasty/home/agents.nix)). Everything else is host-scoped.
 
 A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them can rebuild any host (see [Deploy](#deploy)).
 
@@ -64,7 +64,7 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 │   │   ├── hostConfig.nix          # role=server
 │   │   ├── INSTALL.md              # One-off install over ADM with nixos-anywhere
 │   │   ├── modules/                # NixOS modules — see "BigKing modules"
-│   │   └── home/                   # home.nix (shared HM only)
+│   │   └── home/                   # home.nix (shared shell only)
 │   ├── shackstack/
 │   │   ├── default.nix             # Imports ./disko.nix + ./hardware.nix + ./modules
 │   │   ├── disko.nix               # NVMe layout nixos-anywhere creates: ESP + btrfs (@root, @nix, @home)
@@ -83,7 +83,7 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 │   │   ├── modules/                # modules/darwin + host name + BigMac-only Homebrew apps — see "Macs"
 │   │   └── home/                   # Shared HM + workstation layer + modules/home/darwin
 │   └── macflurry/                  # Same shape as bigmac/
-├── overlays/                       # Custom nixpkgs overlays (claude-code on Whopper + BigTasty, pi-coding-agent on Whopper, BigTasty + the Macs, atuin-darwin on the Macs, aggregate-modules and codex on every NixOS host, the rest Whopper-only)
+├── overlays/                       # Custom nixpkgs overlays (claude-code on Whopper + BigTasty, pi-coding-agent on Whopper, BigTasty + the Macs, bun on Whopper + BigTasty, atuin-darwin on the Macs, aggregate-modules and codex on every NixOS host, the rest Whopper-only)
 ├── packages/                       # Python CLIs with their tests (flake checks): adguard-cli, and fleet (deploy, clean, reboot, sleep and wake the hosts; see "Deploy")
 ├── scripts/                        # Helpers: switch-host.sh, bootstrap-mac.sh, keyring-export.py / keyring-import.py (KWallet migration)
 ├── secrets/
@@ -231,7 +231,7 @@ Per-host roles passed to modules through `specialArgs`. PiHome has none. The rol
 | `boot.nix` | systemd-boot (`configurationLimit = 10`), EFI variables, swraid + mdadm `MAILADDR` |
 | `locale.nix` | `Asia/Nicosia`, `en_US.UTF-8` with metric `LC_MEASUREMENT` and `en_GB` time |
 | `nix.nix` | flakes, `auto-optimise-store`, `trusted-users = ["psoldunov"]`, allowUnfree/Insecure/Broken, nix-ld, `stateVersion` |
-| `overlays.nix` | `overlays/claude-code` (Claude Code from Anthropic's `latest` channel), `overlays/codex` (codex from upstream's prebuilt release package, pinned by `update_codex`), `overlays/bun.nix` (bun 1.5.0 until nixpkgs ships it) and `overlays/aggregate-modules.nix` (see [Upstream workarounds](#upstream-workarounds)) |
+| `overlays.nix` | `overlays/claude-code` (Claude Code from Anthropic's `latest` channel), `overlays/codex` (codex from upstream's prebuilt release package, pinned by `update_codex`) and `overlays/aggregate-modules.nix` (see [Upstream workarounds](#upstream-workarounds)) |
 | `openssh.nix` | openssh with `AllowUsers psoldunov` |
 | `users.nix` | `psoldunov` account (wheel/docker/libvirtd/video) |
 | `shell.nix` | zsh as the login shell, fish installed too |
@@ -255,7 +255,7 @@ Per-host roles passed to modules through `specialArgs`. PiHome has none. The rol
 | `mounts.nix` | `/NVMe`, `/SATA`, NFS mounts under `/mnt` |
 | `networking.nix` | hostname, static IP on `enp10s0`, firewall ports, openssh hardening, avahi, Skrepka firewall |
 | `nix.nix` | nix-path, nix-gaming Cachix substituter, idle daemon scheduling, `max-jobs`/`cores` |
-| `overlays.nix` | catppuccin-vsc and the local overlays (mpv-mpris, vapor-kde, duckstation, motrix, pi-coding-agent, bambu-studio, periphery, solaar) |
+| `overlays.nix` | catppuccin-vsc and the local overlays (mpv-mpris, vapor-kde, duckstation, motrix, pi-coding-agent, bun 1.5.0 until nixpkgs ships it, bambu-studio, periphery, solaar) |
 | `packages.nix` | System packages, unfree/insecure allowances, Steam + steam-presence, gamescope, gamemode, nano, 1Password |
 | `security.nix` | polkit, rtkit, PAM Yubikey + u2f, gnupg agent |
 | `services.nix` | vscode-server, syncthing, and other desktop services |
@@ -570,7 +570,7 @@ Whopper and the two Macs work the same way in every direction, with one differen
 ## Secrets
 
 - **Backend**: sops-nix + age. Primary recipient declared in [.sops.yaml](.sops.yaml).
-- **Files**: `secrets/whopper.yaml`, `secrets/bigtasty.yaml`, `secrets/shared.yaml`. Each host pins its own `sops.defaultSopsFile` (`hosts/<host>/modules/sops.nix` + its home module). Entries more than one host needs point at `shared.yaml` with a per-secret `sopsFile`. The Macs and BigKing have no file of their own and read `shared.yaml`.
+- **Files**: `secrets/whopper.yaml`, `secrets/bigtasty.yaml`, `secrets/shared.yaml`. Each host pins its own `sops.defaultSopsFile` (`hosts/<host>/modules/sops.nix` + its home module). Entries more than one host needs point at `shared.yaml` with a per-secret `sopsFile`. The Macs have no file of their own and read `shared.yaml`.
 - **Age key path on each host**: `~/.config/sops/age/keys.txt`. It must hold the primary identity; `scripts/bootstrap-mac.sh` adds it on a Mac.
 
 Notable secrets:
@@ -580,10 +580,10 @@ Notable secrets:
 | `STEAM_API_KEY`, `STEAMGRIDDB_API_KEY` | Whopper system | `programs.steam.presence` |
 | `SYNCTHING_GUI_PASSWORD` | both (system, `shared.yaml`) | `services.syncthing.guiPasswordFile` |
 | `WIFI_PASSWORD` | BigTasty (system, `shared.yaml`) | wpa_supplicant `secretsFile`, rendered by a sops template (only while `networking.wireless` is enabled) |
-| `SHELL_SECRETS` | Whopper, BigKing + the Macs (user, `shared.yaml`); BigTasty has its own | fish/zsh/bash init from shared `sops.nix`; shell-only env exports |
+| `SHELL_SECRETS` | Whopper + the Macs (user, `shared.yaml`); BigTasty has its own | fish/zsh/bash init from shared `sops.nix`; shell-only env exports |
 | `SSH_KEY_GITHUB`, `SSH_KEY_ID_ED25519`, `SSH_KEY_ID_RSA`, `SSH_KEY_AGENCY_VPS`, `SSH_KEY_FLYWHEEL`, `SSH_KEY_SECRETS`, `SSH_KEY_GIT_SK`, `SSH_KEY_SUDO_*` | Whopper + the Macs (user, `shared.yaml`) | linked to `~/.ssh/<name>` by [workstation/ssh.nix](modules/home/workstation/ssh.nix); public halves in [lib/ssh-keys.nix](lib/ssh-keys.nix) |
 | `NIX_ACCESS_TOKENS` | Whopper + the Macs (system, `shared.yaml`) | GitHub token for the private flake inputs, included into nix.conf |
-| `CLAUDE_SANITY_MCP_BEARER`, `N8N_ACCESS_TOKEN`, `NOCODB_API_KEY`, `PAPERLESS_API_KEY`, `SEARXNG_URL` | all hosts (user, `shared.yaml`) | Claude Code MCP servers ([mcp.nix](modules/home/programs/claude-code/mcp.nix)) |
+| `CLAUDE_SANITY_MCP_BEARER`, `N8N_ACCESS_TOKEN`, `NOCODB_API_KEY`, `PAPERLESS_API_KEY`, `SEARXNG_URL` | Whopper, BigTasty + the Macs (user, `shared.yaml`) | Claude Code MCP servers ([mcp.nix](modules/home/programs/claude-code/mcp.nix)) |
 | `SPOTIFYD_PASSWORD` | Whopper (user) | spotifyd `password_cmd` |
 | `CFD_MAIN_TUNNEL`, `CFDYNDNS_TOKEN`, `CF_DNS_CREDS` | BigTasty | cloudflared, cloudflare-dyndns, ACME DNS-01 |
 | `SEARXNG_ENV`, `SEARXNG_HTPASSWD` | BigTasty | SearXNG's `secret_key`; the apr1-hashed login nginx checks, whose password is inside `SEARXNG_URL` |

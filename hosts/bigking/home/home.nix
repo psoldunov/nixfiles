@@ -1,17 +1,12 @@
-# BigKing's home: the shared modules, nothing of its own yet.
+# BigKing's home: the shared shell. A NAS, so none of the rest of modules/home
+# (Claude Code, codex, pi, the UniFi client, gh, sops secrets).
 {...}: {
   imports = [
-    ../../../modules/home
+    ../../../modules/home/shell/shell.nix
+    ../../../modules/home/shell/fastfetch
   ];
 
-  # Preamble + SHELL_SECRETS live in modules/home/sops.nix. BigKing has no
-  # secrets file of its own, so it reads the shared one.
-  sops.defaultSopsFile = ../../../secrets/shared.yaml;
-
-  programs = {
-    home-manager.enable = true;
-    git.enable = true;
-  };
+  programs.home-manager.enable = true;
 
   home.stateVersion = "26.11";
 }

@@ -1,7 +1,7 @@
 # The workstations' agent setup (../../../modules/home/workstation), for
 # agents run on BigTasty.
 # Claude Code, its MCP servers, skills and rules already come from
-# ../../../modules/home on every host. Left out: Mailspring's MCP server and
+# ../../../modules/home. Left out: Mailspring's MCP server and
 # Clokkr (desktop apps), Concierge (Whopper's), and the workstation SSH keys
 # other than ~/.ssh/github, the GitHub and GitLab key (git-ssh.nix).
 {...}: {
