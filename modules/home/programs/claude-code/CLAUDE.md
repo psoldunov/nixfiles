@@ -521,6 +521,25 @@ convention or `rules/common/comments.md` bans, so doc comments survive it. It
 runs only when typed: `disable-model-invocation` covers Claude Code and pi,
 and `agents/openai.yaml` covers Codex.
 
+`skills/tune-up/` comes from a thread of ten prompts Theo posted on X
+(x.com/theo/status/2136193752117252340), one job each: `/tune-up slop`,
+`/tune-up ci` and so on. `SKILL.md` holds the job table, the rules every job
+shares and the loop that ships one pull request per win; each job is a file in
+`jobs/`. It is typed only, like `delete-comment`. Where it differs from the
+thread:
+
+- Merging, closing items and machine config changes always wait for the user.
+- The LLM junk the slop prompt looks up on each run is stored in
+  `references/slop-catalog.md`, with its sources and the date they were read.
+- `perf` states the 10x win as a working premise; the thread has one agent lie
+  to another about it.
+- `scripts/tool_times.py` ranks tool calls by time across Claude Code, Codex
+  and pi transcripts. Its test runs with `python3 -m unittest discover -s
+  modules/home/programs/claude-code/skills/tune-up/scripts`.
+
+`ponytail-audit` stays the quick, ranked look at a repo; `/tune-up slop` reads
+every file.
+
 ## Notes for future Claude sessions
 
 If you're editing Claude Code config: edit the nix module, not `~/.claude/`.
