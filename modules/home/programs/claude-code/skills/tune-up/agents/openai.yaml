@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tune-up"
+  short_description: "Ten jobs that make a codebase and its agents faster, leaner or cheaper"
+policy:
+  allow_implicit_invocation: false

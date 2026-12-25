@@ -108,6 +108,9 @@ in {
       # Auto-compact at 750K tokens on every model, not at the 1M context limit.
       # A per-model `/autocompact` value in modelSettings overrides this.
       autoCompactWindow = 750000;
+      # Keep transcripts for 180 days instead of the default 30: the tune-up
+      # skill reads them. BigMac writes about 11 GB of them a month.
+      cleanupPeriodDays = 180;
       skillListingBudgetFraction = 0.02;
       skillListingMaxDescChars = 2048;
       # No Co-Authored-By trailer, "Generated with Claude Code" PR footer, or
