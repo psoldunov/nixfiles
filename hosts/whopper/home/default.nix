@@ -21,7 +21,7 @@
     # Dev
     ./dev/neovim.nix
     ./dev/dev.nix
-    ./dev/swift.nix
+    ../../../modules/home/programs/swift.nix
 
     # Desktop
     ./desktop/qt

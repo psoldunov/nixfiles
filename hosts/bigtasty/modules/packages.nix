@@ -5,6 +5,13 @@
     codex
     bun
     pnpm
+    cargo
+    rustc
+    clippy
+    rustfmt
+    rust-analyzer
+    # rustc links with `cc`, which BigTasty has from nowhere else.
+    gcc
     ghostty
     sops
     thunderbolt
