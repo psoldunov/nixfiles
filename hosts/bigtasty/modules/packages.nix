@@ -12,6 +12,7 @@
     rust-analyzer
     # rustc links with `cc`, which BigTasty has from nowhere else.
     gcc
+    copr-cli
     ghostty
     sops
     thunderbolt
