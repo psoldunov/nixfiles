@@ -1,4 +1,6 @@
-# Swift toolchain via swiftly, the upstream toolchain manager.
+# Swift toolchain via swiftly, the upstream toolchain manager. Imported by
+# Whopper and BigTasty; a host that imports it also needs
+# overlays/periphery.nix.
 #
 # nixpkgs pins Swift 5.10, which has no Swift 6 language mode and no
 # swift-testing. swiftly installs current toolchains, but those are built for

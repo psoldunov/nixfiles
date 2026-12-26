@@ -15,7 +15,7 @@
 #
 # On Linux Periphery only scans SwiftPM projects, and it drives them with
 # `swift build`, so it needs a `swift` on PATH at runtime
-# (hosts/whopper/home/dev/swift.nix provides one). It reads the index store
+# (modules/home/programs/swift.nix provides one). It reads the index store
 # from .build/debug/index/store, which only SwiftPM's native build system
 # writes; Swift 6.4 defaults to swiftbuild, so scan with
 #   periphery scan -- --build-system native

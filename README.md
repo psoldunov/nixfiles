@@ -83,7 +83,7 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 │   │   ├── modules/                # modules/darwin + host name + BigMac-only Homebrew apps — see "Macs"
 │   │   └── home/                   # Shared HM + workstation layer + modules/home/darwin
 │   └── macflurry/                  # Same shape as bigmac/
-├── overlays/                       # Custom nixpkgs overlays (claude-code on Whopper + BigTasty, pi-coding-agent on Whopper, BigTasty + the Macs, bun on Whopper + BigTasty, atuin-darwin on the Macs, aggregate-modules and codex on every NixOS host, the rest Whopper-only)
+├── overlays/                       # Custom nixpkgs overlays (claude-code on Whopper + BigTasty, pi-coding-agent on Whopper, BigTasty + the Macs, bun and periphery on Whopper + BigTasty, atuin-darwin on the Macs, aggregate-modules and codex on every NixOS host, the rest Whopper-only)
 ├── packages/                       # Python CLIs with their tests (flake checks): adguard-cli, and fleet (deploy, clean, reboot, sleep and wake the hosts; see "Deploy")
 ├── scripts/                        # Helpers: switch-host.sh, bootstrap-mac.sh, keyring-export.py / keyring-import.py (KWallet migration)
 ├── secrets/
@@ -122,6 +122,7 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 | Tunnels | `services.cloudflared` tunnel `CFD_MAIN_TUNNEL` (remotely managed: public hostnames live on the Cloudflare side, and the modules' `ingress` entries have no effect; MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS through the `cloudflare-api` server), `services.cloudflare-dyndns` syncing DNS records |
 | Docker | `oci-containers`: slskd, transmission, homeassistant, portainer-ce, homarr (+ watchtower from the shared baseline). Networks created by `systemd.services.docker-networks` (After=docker.service), which also removes unused ones |
 | File sharing | `services.nfs.server` exports `/export/{transmission,slskd,Paperless,Files,Documents}`, Samba/samba-wsdd + Netatalk for AFP |
+| Dev toolchains | Rust from nixpkgs ([packages.nix](hosts/bigtasty/modules/packages.nix)). Swift through swiftly, with swiftlint, swiftformat and Periphery ([swift.nix](modules/home/programs/swift.nix), shared with Whopper). Run `swiftly install latest` once after the first switch: Nix doesn't install the Swift toolchain itself |
 | Passwordless sudo | `pam_ssh_agent_auth` checks forwarded SSH agent against `/etc/ssh/authorized_keys.d/psoldunov` |
 | DNS | Standby twin of PiHome from [modules/nixos/home-dns](modules/nixos/home-dns/default.nix), AdGuard UI on `127.0.0.1:3003` (see [PiHome](#pihome-dns-appliance)) |
 

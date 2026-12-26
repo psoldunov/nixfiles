@@ -9,6 +9,8 @@
     ../../../modules/home/programs/agent-browser.nix
     # The shared global bun packages; BigTasty adds none of its own.
     ../../../modules/home/programs/bun.nix
+    # Swift through swiftly, plus swiftlint, swiftformat and periphery.
+    ../../../modules/home/programs/swift.nix
     ../../../modules/home/workstation/cli.nix
     ../../../modules/home/workstation/git-ssh.nix
     # Only the headless server: the Chrome-profile ones need a Chrome.
