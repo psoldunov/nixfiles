@@ -1495,11 +1495,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798208593,
-        "narHash": "sha256-5/Vl6QSb/ToJNBCWaLqhFPfNraHjDLyxhQzaRuvWyd8=",
+        "lastModified": 1798264828,
+        "narHash": "sha256-QwcWOySxFluR6jjSTKlkaGw70t/THFubEf9aqejF4Tk=",
         "owner": "psoldunov",
         "repo": "wye",
-        "rev": "31869d682de6956cec2a9c34e5445420af965322",
+        "rev": "3329fc6e7d6a490f830ee8d4dd39efc120b9211a",
         "type": "github"
       },
       "original": {
