@@ -1167,11 +1167,11 @@
     "sanity-factory": {
       "flake": false,
       "locked": {
-        "lastModified": 1797245377,
-        "narHash": "sha256-C4lNeOPnL9ISeVS87VnS7FLS1FUYv6z48wqmYo23CtQ=",
+        "lastModified": 1798300560,
+        "narHash": "sha256-gppbShvRYyo/rArFxRd+cJL1gBV+xfwv6BjZ9nPXMIQ=",
         "owner": "psoldunov",
         "repo": "sanity-factory",
-        "rev": "99bc34a4936cfa798ff710a1a338654e5cb12c13",
+        "rev": "5a29357a9db825cb09098a491f1b48ec7ec58f9b",
         "type": "github"
       },
       "original": {
