@@ -243,7 +243,10 @@ need the stubs below. Codex never lists them, so `../codex/skills.nix` also
 links a `motion-<name>` stub per served skill, written by upstream's own
 `sync-content.mjs`. Skip `npx motion-ai`, which writes the same skills and
 server into files nix owns, and ignore the skill's advice to re-run it. The
-kit's `motion-reviewer` agent is not wired. Update with
+kit's `motion-reviewer` agent runs MotionScore audits across a directory or
+project: `settings.nix` links it into `~/.claude/agents/` (Claude Code and pi)
+and `../codex/agents.nix` converts it for Codex. It needs the `Agent` tool,
+which Ensemblr sessions lack; there `/motion` audits inline. Update with
 `nix flake update motion-ai-kit` and `rebuild_system`.
 
 `i-have-adhd` shapes answers for an ADHD reader: next action first, numbered

@@ -68,6 +68,9 @@ in {
       # Motion's /motion skill: a router to the skills its MCP server (mcp.nix)
       # serves. Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/motion".source = "${inputs.motion-ai-kit}/plugins/motion/skills/motion";
+      # Its MotionScore audit agent, linked next to ./agents. Codex gets it from
+      # ../codex/agents.nix.
+      "${configDir}/agents/motion-reviewer.md".source = "${inputs.motion-ai-kit}/plugins/motion/agents/motion-reviewer.md";
       # Genealogy research for the former USSR; the repo root is the skill.
       # Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/ex-ussr-kinship-research".source = inputs.ex-ussr-kinship-research;
