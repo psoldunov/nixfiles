@@ -17,5 +17,6 @@
     (import ../../../overlays/mailspring)
     (import ../../../overlays/amp-desktop)
     (import ../../../overlays/open-pencil)
+    (import ../../../overlays/freefall.nix)
   ];
 }
