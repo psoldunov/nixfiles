@@ -160,6 +160,11 @@
       flake = false;
     };
 
+    motion-ai-kit = {
+      url = "github:motiondivision/ai-kit";
+      flake = false;
+    };
+
     i-have-adhd = {
       url = "github:ayghri/i-have-adhd";
       flake = false;

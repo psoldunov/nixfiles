@@ -711,6 +711,22 @@
         "type": "github"
       }
     },
+    "motion-ai-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795862896,
+        "narHash": "sha256-PzB6wTZO/JC5zyN+RNIB6yDtqE7iKsTJ0fwPU0cwYkM=",
+        "owner": "motiondivision",
+        "repo": "ai-kit",
+        "rev": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "motiondivision",
+        "repo": "ai-kit",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -1075,6 +1091,7 @@
         "mail-app-mcp": "mail-app-mcp",
         "mattpocock-skills": "mattpocock-skills",
         "modern-web-guidance": "modern-web-guidance",
+        "motion-ai-kit": "motion-ai-kit",
         "nix-darwin": "nix-darwin",
         "nix-gaming": "nix-gaming",
         "nixpkgs": "nixpkgs_5",

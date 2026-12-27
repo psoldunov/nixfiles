@@ -157,12 +157,13 @@
     (panel id "DNS · ${lib.concatMapStringsSep ", " (s: "${s.host} ${s.role}") dns.servers}" "stat" x y 12 8)
     // {
       description = "Blackbox queries from BigTasty to each server's LAN address, as clients do. The public name proves recursion works; the local rewrite proves AdGuard's policy is loaded.";
-      targets = lib.concatMap (s:
-        map (c:
-          target ''max(probe_success{job="dns",host="${s.host}",check="${c.name}"}) or vector(-1)''
-          "${s.host} · ${c.name}")
-        dns.checks)
-      dns.servers;
+      targets =
+        lib.concatMap (s:
+          map (c:
+            target ''max(probe_success{job="dns",host="${s.host}",check="${c.name}"}) or vector(-1)''
+            "${s.host} · ${c.name}")
+          dns.checks)
+        dns.servers;
       fieldConfig.defaults = {
         noValue = "NO DATA";
         mappings = statusMapping {

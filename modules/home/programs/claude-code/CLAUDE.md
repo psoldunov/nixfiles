@@ -233,6 +233,22 @@ in the project (`npm install -D playwright`, then
 polishing existing UI and `hallmark` on anti-slop rules; `hallmark` is for new
 pages. Update with `nix flake update unslop` and `rebuild_system`.
 
+Motion's AI Kit (github.com/motiondivision/ai-kit, the `motion-ai-kit` input)
+is one small `motion` skill that routes to the skills the `motion` MCP server
+serves (see [MCP servers](#mcp-servers)), so those stay current without a
+rebuild. `settings.nix` links `plugins/motion/skills/motion` into
+`~/.claude/skills/` (Claude Code and pi). Claude Code lists the served skills
+itself on a personal plan; on a Team or Enterprise plan it does not, and would
+need the stubs below. Codex never lists them, so `../codex/skills.nix` also
+links a `motion-<name>` stub per served skill, written by upstream's own
+`sync-content.mjs`. Skip `npx motion-ai`, which writes the same skills and
+server into files nix owns, and ignore the skill's advice to re-run it. The
+kit's `motion-reviewer` agent runs MotionScore audits across a directory or
+project: `settings.nix` links it into `~/.claude/agents/` (Claude Code and pi)
+and `../codex/agents.nix` converts it for Codex. It needs the `Agent` tool,
+which Ensemblr sessions lack; there `/motion` audits inline. Update with
+`nix flake update motion-ai-kit` and `rebuild_system`.
+
 `i-have-adhd` shapes answers for an ADHD reader: next action first, numbered
 steps, one closing next action. Its SessionStart hook injects the full ruleset
 only when `~/.claude/.i-have-adhd-always` exists, and `settings.nix` declares
@@ -398,6 +414,13 @@ nothing goes in sops: sign in through `/mcp`.
 (`https://kaneo.almostalways.dev/api/mcp`; the site root's `/mcp` is the web
 app, not the server). OAuth only, with dynamic client registration and PKCE,
 so nothing goes in sops: sign in through `/mcp`.
+
+`motion` is Motion's hosted server (`https://mcp.motion.dev/plus`): docs and
+example search, CSS springs, MotionScore audits, the transition editor and
+Motion+ source. It answers 401 until you sign in through `/mcp` with the
+Motion+ account; the old `motion-plus` API key flow is retired, so nothing goes
+in sops. The free server at `https://mcp.motion.dev` is a subset of it, so do
+not add both. Keep the name `motion`: the skill looks the server up by it.
 
 `searxng` is nixpkgs' `mcp-searxng` (stdio) pointed at BigTasty's SearXNG
 (`hosts/bigtasty/modules/services/searxng.nix`). `SEARXNG_URL`

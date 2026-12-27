@@ -17,6 +17,20 @@
   ...
 }: let
   local = ../claude-code/skills;
+
+  # Motion's MCP server serves its skills, and Codex does not list MCP skills.
+  # Upstream's build script writes a motion-<name> stub for each one, the same
+  # stubs `npx motion-ai` installs for Codex.
+  motionKit = inputs.motion-ai-kit;
+  motionContent = pkgs.runCommand "motion-ai-content" {nativeBuildInputs = [pkgs.nodejs];} ''
+    cp -r ${motionKit} src
+    chmod -R u+w src
+    node src/packages/motion-ai/scripts/sync-content.mjs
+    mv src/packages/motion-ai/content $out
+  '';
+  motionServed =
+    lib.attrNames (builtins.readDir "${motionKit}/skills")
+    ++ map (skill: skill.name) (lib.importJSON "${motionKit}/plugins/motion/server-skills.json").skills;
 in {
   config = lib.mkIf config.programs.codex.enable {
     programs.codex.skills =
@@ -38,6 +52,7 @@ in {
         hallmark = "${inputs.hallmark}/skills/hallmark";
         # Codex reads its agents/openai.yaml.
         unslop = "${inputs.unslop}/skills/unslop";
+        motion = "${motionKit}/plugins/motion/skills/motion";
         linear-issue = local + "/linear-issue";
         markup = local + "/markup";
         # Typed only: their agents/openai.yaml turns off implicit invocation.
@@ -51,6 +66,7 @@ in {
         i-have-adhd = "${inputs.i-have-adhd}/skills/i-have-adhd";
         ex-ussr-kinship-research = "${inputs.ex-ussr-kinship-research}";
       }
+      // lib.genAttrs (map (name: "motion-${name}") motionServed) (stub: "${motionContent}/stubs/${stub}")
       # Linux only, like the rea MCP server it drives.
       // lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) {
         reverse-engineer-anything = "${inputs.rea}/.agents/skills/reverse-engineer-anything";

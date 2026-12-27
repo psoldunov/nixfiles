@@ -156,12 +156,13 @@ in {
   # (a systemd user service on Linux, a launchd agent on macOS) and links them
   # here, replacing any plain file at the same path. The public halves come
   # from lib/ssh-keys.nix.
-  sops.secrets = lib.mapAttrs' (name: _:
-    lib.nameValuePair (secretName name) {
-      sopsFile = ../../../secrets/shared.yaml;
-      path = "${homeDir}/.ssh/${name}";
-    })
-  sshKeys.identities;
+  sops.secrets =
+    lib.mapAttrs' (name: _:
+      lib.nameValuePair (secretName name) {
+        sopsFile = ../../../secrets/shared.yaml;
+        path = "${homeDir}/.ssh/${name}";
+      })
+    sshKeys.identities;
 
   home.file =
     lib.mapAttrs' (name: publicKey:

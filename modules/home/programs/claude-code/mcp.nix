@@ -154,6 +154,12 @@ in {
         # registration, PKCE): sign in through /mcp.
         kaneo.url = "https://kaneo.almostalways.dev/api/mcp";
 
+        # Motion's hosted server, the Motion+ one: it has everything the free
+        # https://mcp.motion.dev has, so one entry is enough. The motion skill
+        # (settings.nix) looks it up by this name. OAuth: sign in through /mcp
+        # with the Motion+ account.
+        motion.url = "https://mcp.motion.dev/plus";
+
         # BigTasty's SearXNG (hosts/bigtasty/modules/services/searxng.nix).
         # The Basic Auth login rides in the URL, which mcp-searxng accepts.
         searxng = mcpLaunchEnv "searxng" {

@@ -120,17 +120,18 @@ in {
         job_name = "dns";
         metrics_path = "/probe";
         scrape_timeout = "8s";
-        static_configs = lib.concatMap (s:
-          map (c: {
-            targets = [s.target];
-            labels = {
-              inherit (s) host role;
-              check = c.name;
-              probe_module = c.module;
-            };
-          })
-          dns.checks)
-        dns.servers;
+        static_configs =
+          lib.concatMap (s:
+            map (c: {
+              targets = [s.target];
+              labels = {
+                inherit (s) host role;
+                check = c.name;
+                probe_module = c.module;
+              };
+            })
+            dns.checks)
+          dns.servers;
         relabel_configs = probeRelabel;
       }
     ];

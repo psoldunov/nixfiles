@@ -54,7 +54,8 @@ this module reads. That means `../claude-code/agents/`,
 whole), or `rules/web/defaults.md` and `rules/web/tailwind.md` (read by name).
 A new file in `rules/web/` needs adding to `instructions.nix`. Skills are
 listed one by one in `skills.nix`; Matt Pocock's come from
-`../claude-code/mattpocock-skills.nix`.
+`../claude-code/mattpocock-skills.nix`. Motion's `motion-reviewer` agent comes
+from the `motion-ai-kit` input, so `agents.nix` names it.
 
 Agents keep their Claude names and instructions. The Claude model tier sets
 `model_reasoning_effort` (opus high, sonnet medium, haiku low). An agent whose
@@ -79,8 +80,8 @@ the old Mailspring entry after the mutable settings merge on activation.
 OAuth servers sign in once per machine: `codex mcp login <name>` for
 `figma-almost-always`, `figma-personal`, `linear-swiss-cheese`,
 `linear-almost-always`, `cloudflare-api`, `resend`, `laravel-cloud`, `insane-forms`,
-`insane-forms-admin`, `almost-always-crm`, `kaneo` and `vercel`. Context7 needs
-no login.
+`insane-forms-admin`, `almost-always-crm`, `kaneo`, `motion` and `vercel`.
+Context7 needs no login.
 
 ## Plugins
 
