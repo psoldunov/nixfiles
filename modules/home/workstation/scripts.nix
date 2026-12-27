@@ -171,38 +171,48 @@
     echo "Amp desktop pin: $CURRENT -> $VERSION"
   '';
 
-  # Pins overlays/open-pencil to the newest stable release (or the version
-  # given as $1, e.g. 0.19.0). Betas and nightlies are GitHub prereleases, so
-  # the "latest" release skips them. The .deb is prefetched into the store, so
-  # the next rebuild reuses it.
+  # Pins overlays/open-pencil to the version of Homebrew's openpencil cask (or
+  # the one given as $1, e.g. 0.19.0). The Macs install that cask and share
+  # the MCP server locked here, which has to match the app; the cask follows
+  # upstream's stable releases within hours. The .deb is prefetched into the
+  # store, so the next rebuild reuses it.
+  #
+  # The ACP adapters release on their own schedule, so agents/ is locked again
+  # on every run, starting from the current lock. Nothing is written until
+  # everything has resolved.
   update_open_pencil = pkgs.writeShellScriptBin "update_open_pencil" ''
     set -euo pipefail
     FLAKE_DIR="''${FLAKE_DIR:-''${HOME}/.nixfiles}"
-    REPO="open-pencil/open-pencil"
-    TARGET="$FLAKE_DIR/overlays/open-pencil/pin.json"
-    VERSION="''${1:-$(${pkgs.curl}/bin/curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
-      | ${jq} -r '.tag_name // empty | ltrimstr("v")')}"
+    OVERLAY="$FLAKE_DIR/overlays/open-pencil"
+    VERSION="''${1:-$(${pkgs.curl}/bin/curl -fsSL "https://formulae.brew.sh/api/cask/openpencil.json" \
+      | ${jq} -r '.version // empty')}"
     if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
       echo "update_open_pencil: unexpected version '$VERSION'" >&2
       exit 1
     fi
-    CURRENT="$(${jq} -r .version "$TARGET" 2>/dev/null || echo none)"
-    if [ "$CURRENT" = "$VERSION" ]; then
-      echo "OpenPencil already pinned at $VERSION."
-      exit 0
+    CURRENT="$(${jq} -r .version "$OVERLAY/pin.json" 2>/dev/null || echo none)"
+    TMP="$(mktemp -d)"
+    trap 'rm -r "$TMP"' EXIT
+    cp "$OVERLAY/pin.json" "$OVERLAY/agents/package.json" "$OVERLAY/agents/package-lock.json" "$TMP"
+    if [ "$CURRENT" != "$VERSION" ]; then
+      URL="https://github.com/open-pencil/open-pencil/releases/download/v$VERSION/OpenPencil_''${VERSION}_amd64.deb"
+      HASH="$(nix store prefetch-file --json "$URL" | ${jq} -r .hash)"
+      if ! [[ "$HASH" =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]]; then
+        echo "update_open_pencil: unexpected hash '$HASH' for $URL" >&2
+        exit 1
+      fi
+      ${jq} -n --arg version "$VERSION" --arg hash "$HASH" \
+        '{version: $version, hash: $hash}' > "$TMP/pin.json"
     fi
-    URL="https://github.com/$REPO/releases/download/v$VERSION/OpenPencil_''${VERSION}_amd64.deb"
-    HASH="$(nix store prefetch-file --json "$URL" | ${jq} -r .hash)"
-    if ! [[ "$HASH" =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]]; then
-      echo "update_open_pencil: unexpected hash '$HASH' for $URL" >&2
-      exit 1
-    fi
-    TMP="$(mktemp)"
-    trap 'rm -f "$TMP"' EXIT
-    ${jq} -n --arg version "$VERSION" --arg hash "$HASH" \
-      '{version: $version, hash: $hash}' > "$TMP"
-    install -m 644 "$TMP" "$TARGET"
-    echo "OpenPencil pin: $CURRENT -> $VERSION"
+    ${pkgs.nodejs}/bin/npm install --prefix "$TMP" --package-lock-only --ignore-scripts \
+      --save-exact --no-audit --no-fund --registry=https://registry.npmjs.org \
+      "@open-pencil/mcp@$VERSION" \
+      @agentclientprotocol/claude-agent-acp@latest \
+      @agentclientprotocol/codex-acp@latest >&2
+    install -m 644 "$TMP/package.json" "$TMP/package-lock.json" "$OVERLAY/agents/"
+    install -m 644 "$TMP/pin.json" "$OVERLAY/pin.json"
+    echo "OpenPencil pinned at $VERSION (was $CURRENT), with $(${jq} -r \
+      '.dependencies | to_entries | map("\(.key | sub(".*/"; "")) \(.value)") | join(", ")' "$TMP/package.json")"
   '';
 
   # Pins overlays/codex to the newest stable `rust-vX.Y.Z` release (or the
@@ -312,8 +322,9 @@
     # shellcheck disable=SC2064 # the loop's pid, expanded now
     trap "kill $! 2>/dev/null || true" EXIT
     /opt/homebrew/bin/brew update
-    # Homebrew 7 asks before upgrading; this runs unattended.
-    /opt/homebrew/bin/brew upgrade --yes
+    # Homebrew 7 asks before upgrading; this runs unattended. It also skips
+    # casks that update themselves, which OpenPencil may not (./openpencil.nix).
+    HOMEBREW_UPGRADE_GREEDY_CASKS=openpencil /opt/homebrew/bin/brew upgrade --yes
     ${lib.getExe config.programs.mise.package} upgrade
   '';
 

@@ -15,6 +15,7 @@
     ./cli.nix
     ./ghostty.nix
     ./mailspring.nix
+    ./openpencil.nix
     ./playwright.nix
     ./scripts.nix
     ./ssh.nix

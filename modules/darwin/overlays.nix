@@ -1,9 +1,11 @@
 # The overlays the Macs need: pi, which tracks upstream releases instead of
-# nixpkgs, plus macOS build fixes. Claude Code comes from the
-# claude-code@latest cask (modules/darwin/homebrew.nix), not overlays/claude-code.
+# nixpkgs, OpenPencil's agent tools, plus macOS build fixes. Claude Code comes
+# from the claude-code@latest cask (modules/darwin/homebrew.nix), not
+# overlays/claude-code.
 {...}: {
   nixpkgs.overlays = [
     (import ../../overlays/pi-coding-agent)
+    (import ../../overlays/open-pencil)
     # Upstream's release binary, so no Mac compiles atuin.
     (import ../../overlays/atuin-darwin.nix)
     (_final: prev: {
