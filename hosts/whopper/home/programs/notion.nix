@@ -1,6 +1,7 @@
-# Notion — Linux rebuild of Notion's desktop client, from its own flake. The
-# flake builds against nixpkgs' Electron 43 and installs a `notion` binary, a
-# desktop entry, and icons. Bump it with `nix flake update notion`.
+# Notion — Linux rebuild of Notion's desktop client, from the
+# electron-linux-ports flake. It builds against nixpkgs' Electron 45 and
+# installs a `notion` binary, a desktop entry, and icons. Bump it, with the
+# other ports, with `nix flake update electron-linux-ports`.
 #
 # The package is unfree, but the flake's `packages` output allows it on its
 # own, so no allowUnfree entry is needed here. The notion:// handler lives in
@@ -16,22 +17,7 @@
   pkgs,
   ...
 }: let
-  upstream = inputs.notion.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
-  # shortcut: the flake follows our nixpkgs, which moved bun from 1.4.2 to
-  # 1.4.4, and the node_modules bun 1.4.4 installs no longer match notion's
-  # hash, so the fixed-output build fails. Pin the new hash while notion still
-  # carries the old one; once psoldunov/notion bumps it, this warns instead.
-  staleHash = "sha256-fzRhkscqF/U9zsk+uGrgB+35nVwpXnDCduDVkKepc78=";
-  bunHash = "sha256-mb0msCB22VBxb7eVwfiSps4sYanGUYSUVK9Vr/CuvMI=";
-  notion =
-    if upstream.nodeModules.outputHash == staleHash
-    then
-      upstream.override (old: {
-        callPackage = fn: args:
-          (old.callPackage fn args).overrideAttrs {outputHash = bunHash;};
-      })
-    else lib.warn "hosts/whopper/home/programs/notion.nix: notion's node_modules hash changed upstream; drop the override" upstream;
+  notion = inputs.electron-linux-ports.packages.${pkgs.stdenv.hostPlatform.system}.notion-desktop;
 in {
   home.packages = [notion];
 
@@ -39,7 +25,7 @@ in {
     source = "${pkgs.makeDesktopItem {
       name = "notion";
       desktopName = "Notion";
-      icon = "notion-desktop";
+      icon = "notiondesktop";
       exec = "${lib.getExe notion} --open-at-login";
       terminal = false;
     }}/share/applications/notion.desktop";

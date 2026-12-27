@@ -1,7 +1,7 @@
 # Notion Calendar — Linux rebuild of Notion Calendar's desktop client, from
-# its own flake. The flake builds against nixpkgs' Electron 43 and installs a
-# `notion-calendar` binary, a desktop entry, and icons. Bump it with
-# `nix flake update notion-calendar`.
+# the electron-linux-ports flake. It builds against nixpkgs' Electron 45 and
+# installs a `notion-calendar` binary, a desktop entry, and icons. Bump it,
+# with the other ports, with `nix flake update electron-linux-ports`.
 #
 # The package is unfree, but the flake's `packages` output allows it on its
 # own, so no allowUnfree entry is needed here. The cron:// handler lives in
@@ -20,7 +20,7 @@
   pkgs,
   ...
 }: let
-  notion-calendar = inputs.notion-calendar.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  notion-calendar = inputs.electron-linux-ports.packages.${pkgs.stdenv.hostPlatform.system}.notion-calendar-desktop;
 in {
   home.packages = [notion-calendar];
 
@@ -28,7 +28,7 @@ in {
     source = "${pkgs.makeDesktopItem {
       name = "notion-calendar";
       desktopName = "Notion Calendar";
-      icon = "notion-calendar-desktop";
+      icon = "notioncalendardesktop";
       exec = "${lib.getExe notion-calendar} --process-start-args --from-login --start-hidden";
       terminal = false;
     }}/share/applications/notion-calendar.desktop";
