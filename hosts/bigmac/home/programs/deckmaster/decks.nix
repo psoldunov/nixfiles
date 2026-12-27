@@ -126,6 +126,11 @@ in {
         app = "/Applications/Infuse.app";
         fallback = media;
       })
+      (launcher 4 {
+        label = "Spotify";
+        app = "/Applications/Spotify.app";
+        fallback = media;
+      })
 
       # Track controls. The media keys act on whichever app macOS's Now
       # Playing shows.
