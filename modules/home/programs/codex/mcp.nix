@@ -74,11 +74,23 @@
       # Sign in with `codex mcp login vercel`.
       vercel.url = "https://mcp.vercel.com";
     };
+
+  # Installed outside home-manager (./default.nix).
+  codex =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then "/opt/homebrew/bin/codex"
+    else "/run/current-system/sw/bin/codex";
 in {
   config = lib.mkIf config.programs.codex.enable {
     programs.codex.settings.mcp_servers =
       lib.throwIf (lib.hasInfix "\${" (builtins.toJSON servers))
       "codex: an MCP server still holds a \${VAR} placeholder, which Codex would send as text"
       servers;
+
+    # The mutable merge keeps servers that were removed from Nix. Removing one
+    # that is already gone exits 0.
+    home.activation.removeRetiredCodexMcp = lib.hm.dag.entryAfter ["codexMutableSettings"] ''
+      run env CODEX_HOME=${lib.escapeShellArg "${config.home.homeDirectory}/.codex"} ${codex} mcp remove almost-always-crm
+    '';
   };
 }

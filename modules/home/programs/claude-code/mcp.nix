@@ -146,10 +146,6 @@ in {
         insane-forms.url = "https://app.insaneforms.com/mcp";
         insane-forms-admin.url = "https://app.insaneforms.com/mcp/admin";
 
-        # Almost Always' CRM. OAuth (scope mcp:use, dynamic client
-        # registration): sign in through /mcp.
-        almost-always-crm.url = "https://crm.almostalways.dev/mcp";
-
         # Almost Always' Kaneo (project management). OAuth (dynamic client
         # registration, PKCE): sign in through /mcp.
         kaneo.url = "https://kaneo.almostalways.dev/api/mcp";

@@ -406,10 +406,6 @@ Submission content. Its `admin` scope is granted only to an Admin with
 two-factor authentication on, and a token for one server does not work on the
 other. Both are OAuth only: sign in to each through `/mcp`.
 
-`almost-always-crm` is Almost Always' CRM (`https://crm.almostalways.dev/mcp`).
-OAuth only, with the `mcp:use` scope and dynamic client registration, so
-nothing goes in sops: sign in through `/mcp`.
-
 `kaneo` is Almost Always' Kaneo project management
 (`https://kaneo.almostalways.dev/api/mcp`; the site root's `/mcp` is the web
 app, not the server). OAuth only, with dynamic client registration and PKCE,
