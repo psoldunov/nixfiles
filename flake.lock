@@ -332,23 +332,6 @@
         "type": "github"
       }
     },
-    "ensemblr-factory": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798367025,
-        "narHash": "sha256-trbRWnOU7UN2AqJHWKkFfX7slwYUMDQvE+/jCwx5IdM=",
-        "owner": "psoldunov",
-        "repo": "ensemblr-factory",
-        "rev": "1429bc338b1da426de38def1e03f3e44e4aaf600",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "psoldunov",
-        "ref": "master",
-        "repo": "ensemblr-factory",
-        "type": "gitlab"
-      }
-    },
     "ex-ussr-kinship-research": {
       "flake": false,
       "locked": {
@@ -1013,7 +996,6 @@
         "disko": "disko",
         "electron-linux-ports": "electron-linux-ports",
         "ensemblr": "ensemblr",
-        "ensemblr-factory": "ensemblr-factory",
         "ex-ussr-kinship-research": "ex-ussr-kinship-research",
         "firecrawl-cli": "firecrawl-cli",
         "gpui-kit": "gpui-kit",
