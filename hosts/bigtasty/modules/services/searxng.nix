@@ -48,11 +48,10 @@ in {
       search.formats = ["html" "json"];
       # Brave rate-limits this IP ("too many requests") on most queries.
       # Entries merge into the stock engine list by name.
-      engines =
-        map (name: {
-          inherit name;
-          disabled = true;
-        }) ["brave" "brave.images" "brave.news" "brave.videos"];
+      engines = map (name: {
+        inherit name;
+        disabled = true;
+      }) ["brave" "brave.images" "brave.news" "brave.videos"];
     };
   };
 

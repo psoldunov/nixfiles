@@ -107,8 +107,11 @@
       };
       BigMac.almost-always = "PLAYWRIGHT_BIGMAC_ALMOST_ALWAYS_EXTENSION_TOKEN";
     }
-    .${osConfig.networking.hostName}
-    or {};
+    .${
+      osConfig.networking.hostName
+    }
+    or {
+    };
 in
   lib.mkMerge [
     {
