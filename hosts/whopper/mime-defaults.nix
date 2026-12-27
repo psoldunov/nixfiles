@@ -127,6 +127,7 @@ in
     "x-scheme-handler/abc" = "plexamp.desktop";
     "x-scheme-handler/figma" = "figma.desktop";
     "x-scheme-handler/linear" = "linear.desktop";
+    "x-scheme-handler/openpencil" = "OpenPencil.desktop";
     "x-scheme-handler/notion" = "notion.desktop";
     "x-scheme-handler/numero" = "dev.soldunov.numero.desktop";
     # Amp's sign-in returns through the second scheme.
