@@ -53,7 +53,6 @@
     amp-desktop
     amp-cli
     open-pencil
-    rustyfiles
     # The ROCm build adds HIP, so Cycles renders on the 7900 XTX.
     pkgsRocm.blender
   ];
