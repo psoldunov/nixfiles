@@ -83,7 +83,7 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 │   │   ├── modules/                # modules/darwin + host name + BigMac-only Homebrew apps — see "Macs"
 │   │   └── home/                   # Shared HM + workstation layer + modules/home/darwin
 │   └── macflurry/                  # Same shape as bigmac/
-├── overlays/                       # Custom nixpkgs overlays (claude-code on Whopper + BigTasty, pi-coding-agent on Whopper, BigTasty + the Macs, bun and periphery on Whopper + BigTasty, atuin-darwin on the Macs, aggregate-modules and codex on every NixOS host, the rest Whopper-only)
+├── overlays/                       # Custom nixpkgs overlays (claude-code on Whopper + BigTasty, pi-coding-agent on Whopper, BigTasty + the Macs, open-pencil on Whopper + the Macs, bun and periphery on Whopper + BigTasty, atuin-darwin on the Macs, aggregate-modules and codex on every NixOS host, the rest Whopper-only)
 ├── packages/                       # Python CLIs with their tests (flake checks): adguard-cli, and fleet (deploy, clean, reboot, sleep and wake the hosts; see "Deploy")
 ├── scripts/                        # Helpers: switch-host.sh, bootstrap-mac.sh, keyring-export.py / keyring-import.py (KWallet migration)
 ├── secrets/
@@ -191,6 +191,7 @@ Where the Macs' software comes from:
 | Agent CLIs that release several times a week (codex, Claude Code from the `claude-code@latest` cask) | Homebrew, upgraded by `update_system` only |
 | Tap-only or macOS-only formulae | Homebrew, the same set on both Macs |
 | pi | This repo's overlay (`overlays/pi-coding-agent`), same version as Whopper |
+| OpenPencil's MCP server and its Claude Code and Codex adapters | This repo's overlay ([overlays/open-pencil](overlays/open-pencil)), same versions as Whopper. The app is a Homebrew cask that only `update_system` upgrades, so it stays on the version the MCP server needs |
 | Atuin | Upstream's release binary at nixpkgs' version ([overlays/atuin-darwin.nix](overlays/atuin-darwin.nix)). A source build fails its tests here and is never in the cache. When nixpkgs bumps atuin, add the new release's hash; until then the Macs keep the newest release that has one and evaluation warns |
 | Formulae cache.nixos.org has no aarch64-darwin build for (tesseract) | Homebrew bottles, so no Mac compiles them |
 | Every other CLI | nixpkgs: [workstation/cli.nix](modules/home/workstation/cli.nix) + [darwin/packages.nix](modules/home/darwin/packages.nix) |

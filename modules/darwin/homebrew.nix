@@ -104,6 +104,8 @@
       "notunes"
       "numi"
       "obsidian"
+      # Its agent tools come from Nix (modules/home/workstation/openpencil.nix).
+      "openpencil"
       "orbstack"
       "plexamp"
       "postman"
