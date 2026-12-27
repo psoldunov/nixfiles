@@ -296,11 +296,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798360951,
-        "narHash": "sha256-VDYy50tJtyUJ52+haeisLe2EvuOKuOSNmL2qzFkZ4t8=",
+        "lastModified": 1798362932,
+        "narHash": "sha256-lEqQr7rZ9udrviylybjGBe4nGPVc8NVp+9KZHw2xXoE=",
         "owner": "psoldunov",
         "repo": "electron-linux-ports",
-        "rev": "ca021fbca47ef06930487f09d30a16ec4591263b",
+        "rev": "4eefa914dd48b8607da1e7574038dda962d7c205",
         "type": "github"
       },
       "original": {
