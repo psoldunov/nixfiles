@@ -42,7 +42,6 @@
     ./programs/notion-calendar.nix
     ./programs/numero.nix
     ./programs/skrepka.nix
-    ./programs/solaar.nix
     ./programs/token-station.nix
     ./programs/vscode.nix
     ./programs/wye.nix

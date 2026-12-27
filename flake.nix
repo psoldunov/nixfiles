@@ -233,12 +233,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    # Source for overlays/solaar.nix. Bump with `nix flake update solaar`.
-    solaar = {
-      url = "github:psoldunov/Solaar/master";
-      flake = false;
-    };
-
     # Figma, Linear, Notion and Notion Calendar desktop clients. Used by
     # figma.nix, linear.nix, notion.nix and notion-calendar.nix in
     # hosts/whopper/home/programs/. Bump all four with

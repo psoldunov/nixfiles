@@ -14,9 +14,9 @@
     (import ../../../overlays/bun.nix)
     (import ../../../overlays/bambu-studio.nix)
     (import ../../../overlays/periphery.nix)
-    (import ../../../overlays/solaar.nix {src = inputs.solaar;})
     (import ../../../overlays/mailspring)
     (import ../../../overlays/amp-desktop)
     (import ../../../overlays/open-pencil)
+    (import ../../../overlays/rustyfiles.nix)
   ];
 }
