@@ -80,7 +80,7 @@ the old Mailspring entry after the mutable settings merge on activation.
 OAuth servers sign in once per machine: `codex mcp login <name>` for
 `figma-almost-always`, `figma-personal`, `linear-swiss-cheese`,
 `linear-almost-always`, `cloudflare-api`, `resend`, `laravel-cloud`, `insane-forms`,
-`insane-forms-admin`, `almost-always-crm`, `kaneo`, `motion` and `vercel`.
+`insane-forms-admin`, `kaneo`, `motion` and `vercel`.
 Context7 needs no login.
 
 ## Plugins
@@ -104,7 +104,8 @@ same folder (`../claude-code/settings.nix`).
 - `config.toml` stays a real file (`mutableSettings = true`). Codex writes
   project trust, `/model`, feature toggles and hook trust there; each
   activation merges the declared keys over it. Removing a key from nix does
-  not remove it from the file.
+  not remove it from the file: for an MCP server, `mcp.nix` runs
+  `codex mcp remove` after the merge (`removeRetiredCodexMcp`).
 - Hooks run only after they are trusted: open `/hooks` in Codex once per
   machine and trust the ones in `~/.codex/hooks.json` plus the context-mode
   and ponytail plugin hooks. A changed hook (new store path) needs trusting
