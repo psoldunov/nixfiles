@@ -65,6 +65,9 @@ in {
       # heydamir's unslop (redesign AI-looking UI); its marketplace plugin is
       # only this skill. Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/unslop".source = "${inputs.unslop}/skills/unslop";
+      # Motion's /motion skill: a router to the skills its MCP server (mcp.nix)
+      # serves. Codex gets it from ../codex/skills.nix.
+      "${configDir}/skills/motion".source = "${inputs.motion-ai-kit}/plugins/motion/skills/motion";
       # Genealogy research for the former USSR; the repo root is the skill.
       # Codex gets it from ../codex/skills.nix.
       "${configDir}/skills/ex-ussr-kinship-research".source = inputs.ex-ussr-kinship-research;
