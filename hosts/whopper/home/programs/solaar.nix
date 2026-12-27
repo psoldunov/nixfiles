@@ -1,5 +1,5 @@
-# Solaar: the MX Master 3S thumb button opens KWin's Overview, Plasma's
-# answer to Mission Control.
+# Solaar: the thumb button of the MX Master 3 and 3S opens KWin's Overview,
+# Plasma's answer to Mission Control.
 #
 # Two halves. The rule in rules.yaml fires on the button and asks
 # kglobalaccel to run the Overview shortcut, so it works whatever key the
@@ -9,7 +9,7 @@
 # config cookie, every other setting. Solaar reads config.yaml once at
 # startup and rewrites the whole file from memory, so it cannot be a store
 # link and an edit made while Solaar runs is lost. The launcher below flips
-# the divert in place and then starts Solaar, which applies it to the mouse.
+# the divert in place and then starts Solaar, which applies it to the mice.
 #
 # rules.yaml is a store link, so saving from Solaar's rule editor fails.
 # Change the rule here instead. Solaar's GUI toggle for the divert still
@@ -22,9 +22,9 @@
 }: let
   solaar = lib.getExe osConfig.programs.solaar.package;
 
-  # The name Solaar stores the mouse under, and the control id of its thumb
-  # button ("Mouse Gesture Button" in Solaar).
-  device = "MX Master 3S";
+  # The names Solaar stores the mice under, and the control id both use for the
+  # thumb button ("Mouse Gesture Button" in Solaar).
+  devices = ["MX Master 3 Wireless Mouse" "MX Master 3S"];
   thumbButton = 195;
 
   overview = [
@@ -52,7 +52,7 @@
       import yaml
 
       SOLAAR = "${solaar}"
-      DEVICE = ${builtins.toJSON device}
+      DEVICES = [${lib.concatMapStringsSep ", " builtins.toJSON devices}]
       KEY = ${toString thumbButton}
       DIVERTED = 1
       CONFIG = os.path.join(
@@ -64,20 +64,20 @@
 
       def divert(config):
           """Return config with the key diverted, or None if nothing changes."""
-          found = False
+          missing = set(DEVICES)
           changed = False
           patched = [config[0]]
           for entry in config[1:]:
-              if isinstance(entry, dict) and entry.get("_NAME") == DEVICE:
-                  found = True
+              if isinstance(entry, dict) and entry.get("_NAME") in DEVICES:
+                  missing.discard(entry["_NAME"])
                   keys = entry.get("divert-keys") or {}
                   if keys.get(KEY) != DIVERTED:
                       keys = {**keys, KEY: DIVERTED}
                       entry = {**entry, "divert-keys": keys}
                       changed = True
               patched.append(entry)
-          if not found:
-              print(f"solaar-launch: no {DEVICE} in {CONFIG} yet", file=sys.stderr)
+          for device in sorted(missing):
+              print(f"solaar-launch: no {device} in {CONFIG} yet", file=sys.stderr)
           return patched if changed else None
 
 
