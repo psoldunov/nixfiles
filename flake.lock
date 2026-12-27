@@ -255,11 +255,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793539840,
-        "narHash": "sha256-8btGXpuG5wcedHbqcAJPAUwAMU4WtsqZrx6zs2kqNQU=",
+        "lastModified": 1798357194,
+        "narHash": "sha256-XfA4iHtq3OPgyGV+0t4zvWO0HjvrKvNZoQZqjON078c=",
         "owner": "psoldunov",
         "repo": "deckmaster",
-        "rev": "ca68129976e15545b57be0c721497afdee44668a",
+        "rev": "09563cabb288e22370fa686d9cc4b7927acfdac3",
         "type": "github"
       },
       "original": {
