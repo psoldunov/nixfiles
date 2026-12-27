@@ -17,6 +17,5 @@
     (import ../../../overlays/mailspring)
     (import ../../../overlays/amp-desktop)
     (import ../../../overlays/open-pencil)
-    (import ../../../overlays/rustyfiles.nix)
   ];
 }

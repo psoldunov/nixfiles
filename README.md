@@ -108,7 +108,7 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 | Auth | PAM Yubikey challenge-response + u2f for sudo/login |
 | Steam | `programs.steam` + gamescope (3840x2160@144, HDR) + steam-presence wired to `STEAM_API_KEY` / `STEAMGRIDDB_API_KEY` sops secrets |
 | Streaming | Steam Remote Play (`programs.steam.remotePlay`) |
-| Peripherals | Stream Deck via deckmaster, OpenLogi for Logitech mice, LibrePods, ZSA/QMK keyboards, HP LaserJet printer |
+| Peripherals | Stream Deck via deckmaster, Solaar for Logitech mice, LibrePods, ZSA/QMK keyboards, HP LaserJet printer |
 
 ### BigTasty (server)
 
@@ -253,11 +253,11 @@ Per-host roles passed to modules through `specialArgs`. PiHome has none. The rol
 | `boot.nix` | amdgpu/nfs initrd modules, Plymouth (`nixos-bgrt`), quiet boot, kernel params |
 | `desktop-environment.nix` | Plasma 6 + SDDM (Wayland), XDG + mime defaults, partition-manager, KDE Connect (+ firewall 1714-1764), gvfs/udisks2 |
 | `fonts.nix` | Font packages (incl. apple-fonts) |
-| `hardware.nix` | AMD VA-API/VDPAU packages, OpenCL, OpenLogi and its agent service, Bluetooth, LibrePods, xone, SANE, printer, Stream Deck udev rule |
+| `hardware.nix` | AMD VA-API/VDPAU packages, OpenCL, Logitech/Solaar, Bluetooth, LibrePods, xone, SANE, printer, Stream Deck udev rule |
 | `mounts.nix` | `/NVMe`, `/SATA`, NFS mounts under `/mnt` |
 | `networking.nix` | hostname, static IP on `enp10s0`, firewall ports, openssh hardening, avahi, Skrepka firewall |
 | `nix.nix` | nix-path, nix-gaming Cachix substituter, idle daemon scheduling, `max-jobs`/`cores` |
-| `overlays.nix` | catppuccin-vsc and the local overlays (mpv-mpris, vapor-kde, duckstation, motrix, pi-coding-agent, bun 1.5.0 until nixpkgs ships it, bambu-studio, periphery, open-pencil, rustyfiles) |
+| `overlays.nix` | catppuccin-vsc and the local overlays (mpv-mpris, vapor-kde, duckstation, motrix, pi-coding-agent, bun 1.5.0 until nixpkgs ships it, bambu-studio, periphery, open-pencil) |
 | `packages.nix` | System packages, unfree/insecure allowances, Steam + steam-presence, gamescope, gamemode, nano, 1Password |
 | `security.nix` | polkit, rtkit, PAM Yubikey + u2f, gnupg agent |
 | `services.nix` | vscode-server, syncthing, and other desktop services |
