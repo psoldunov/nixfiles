@@ -52,6 +52,7 @@
     # The desktop app's runner calls amp-cli; overlays/amp-desktop explains.
     amp-desktop
     amp-cli
+    open-pencil
     # The ROCm build adds HIP, so Cycles renders on the 7900 XTX.
     pkgsRocm.blender
   ];
