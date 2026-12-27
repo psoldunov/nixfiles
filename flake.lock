@@ -289,6 +289,27 @@
         "type": "github"
       }
     },
+    "electron-linux-ports": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798360951,
+        "narHash": "sha256-VDYy50tJtyUJ52+haeisLe2EvuOKuOSNmL2qzFkZ4t8=",
+        "owner": "psoldunov",
+        "repo": "electron-linux-ports",
+        "rev": "ca021fbca47ef06930487f09d30a16ec4591263b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "psoldunov",
+        "ref": "master",
+        "repo": "electron-linux-ports",
+        "type": "github"
+      }
+    },
     "ensemblr": {
       "inputs": {
         "nixpkgs": [
@@ -341,27 +362,6 @@
       "original": {
         "owner": "DenisSergeevitch",
         "repo": "ex-ussr-kinship-research",
-        "type": "github"
-      }
-    },
-    "figma": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794218067,
-        "narHash": "sha256-14PZ/W734CGJdCbRJKnfZGJkHKSF4A8J9hjJtoOf7tI=",
-        "owner": "psoldunov",
-        "repo": "figma",
-        "rev": "65b671435fc45d5f0e668ca7722a019154615931",
-        "type": "github"
-      },
-      "original": {
-        "owner": "psoldunov",
-        "ref": "master",
-        "repo": "figma",
         "type": "github"
       }
     },
@@ -636,27 +636,6 @@
         "type": "github"
       }
     },
-    "linear": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791189206,
-        "narHash": "sha256-ut+l0KW+P8+vMtpiTYcsvQ4xTZk0FYqaZW7BnQjuR1w=",
-        "owner": "psoldunov",
-        "repo": "linear",
-        "rev": "d6fb5edb282455bb862990d4942dd2bb8310cb73",
-        "type": "github"
-      },
-      "original": {
-        "owner": "psoldunov",
-        "ref": "master",
-        "repo": "linear",
-        "type": "github"
-      }
-    },
     "mail-app-mcp": {
       "inputs": {
         "home-manager": [
@@ -913,48 +892,6 @@
         "type": "github"
       }
     },
-    "notion": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792736685,
-        "narHash": "sha256-WXQ7EHcFt75moIz4A+b1rpB0qpVXY0C7SRRnUBgKDyY=",
-        "owner": "psoldunov",
-        "repo": "notion",
-        "rev": "f30ea325fa1f3baa757357bcdb3bf807b58c44f3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "psoldunov",
-        "ref": "master",
-        "repo": "notion",
-        "type": "github"
-      }
-    },
-    "notion-calendar": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792690210,
-        "narHash": "sha256-7cYqa97r4SCtzDfcqdy2oF1N3PbQTU926I2qZuPJIUc=",
-        "owner": "psoldunov",
-        "repo": "notion-calendar",
-        "rev": "982fb06df2adfeb2350d385470d79db937b4af31",
-        "type": "github"
-      },
-      "original": {
-        "owner": "psoldunov",
-        "ref": "master",
-        "repo": "notion-calendar",
-        "type": "github"
-      }
-    },
     "numero": {
       "inputs": {
         "nixpkgs": [
@@ -1074,10 +1011,10 @@
         "cursor-plugins": "cursor-plugins",
         "deckmaster": "deckmaster",
         "disko": "disko",
+        "electron-linux-ports": "electron-linux-ports",
         "ensemblr": "ensemblr",
         "ensemblr-factory": "ensemblr-factory",
         "ex-ussr-kinship-research": "ex-ussr-kinship-research",
-        "figma": "figma",
         "firecrawl-cli": "firecrawl-cli",
         "gpui-kit": "gpui-kit",
         "hallmark": "hallmark",
@@ -1087,7 +1024,6 @@
         "impeccable": "impeccable",
         "jovian": "jovian",
         "lcm": "lcm",
-        "linear": "linear",
         "mail-app-mcp": "mail-app-mcp",
         "mattpocock-skills": "mattpocock-skills",
         "modern-web-guidance": "modern-web-guidance",
@@ -1096,8 +1032,6 @@
         "nix-gaming": "nix-gaming",
         "nixpkgs": "nixpkgs_5",
         "nixpkgs-stable": "nixpkgs-stable",
-        "notion": "notion",
-        "notion-calendar": "notion-calendar",
         "numero": "numero",
         "plasma-manager": "plasma-manager",
         "playwright-cli": "playwright-cli",

@@ -239,36 +239,13 @@
       flake = false;
     };
 
-    # Figma desktop client. Used by hosts/whopper/home/programs/figma.nix.
-    # Bump with `nix flake update figma`. The repo is private: fetching it
+    # Figma, Linear, Notion and Notion Calendar desktop clients. Used by
+    # figma.nix, linear.nix, notion.nix and notion-calendar.nix in
+    # hosts/whopper/home/programs/. Bump all four with
+    # `nix flake update electron-linux-ports`. The repo is private: fetching it
     # needs the GitHub token wired in hosts/whopper/modules/nix.nix.
-    figma = {
-      url = "github:psoldunov/figma/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Linear desktop client. Used by hosts/whopper/home/programs/linear.nix.
-    # Bump with `nix flake update linear`. The repo is private: fetching it
-    # needs the GitHub token wired in hosts/whopper/modules/nix.nix.
-    linear = {
-      url = "github:psoldunov/linear/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Notion desktop client. Used by hosts/whopper/home/programs/notion.nix.
-    # Bump with `nix flake update notion`. The repo is private: fetching it
-    # needs the GitHub token wired in hosts/whopper/modules/nix.nix.
-    notion = {
-      url = "github:psoldunov/notion/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Notion Calendar desktop client. Used by
-    # hosts/whopper/home/programs/notion-calendar.nix. Bump with
-    # `nix flake update notion-calendar`. The repo is private: fetching it
-    # needs the GitHub token wired in hosts/whopper/modules/nix.nix.
-    notion-calendar = {
-      url = "github:psoldunov/notion-calendar/master";
+    electron-linux-ports = {
+      url = "github:psoldunov/electron-linux-ports/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

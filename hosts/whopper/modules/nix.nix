@@ -42,10 +42,10 @@
   nix = {
     settings.nix-path = ["nixpkgs=${inputs.nixpkgs}"];
 
-    # GitHub token for private flake inputs, such as psoldunov/linear and
-    # psoldunov/figma. It is the fine-grained PAT "nix-private-flake":
-    # read-only Contents, scoped to the private repos the flake pulls; grant it
-    # each new one there.
+    # GitHub token for private flake inputs, such as
+    # psoldunov/electron-linux-ports and psoldunov/clokkr. It is the
+    # fine-grained PAT "nix-private-flake": read-only Contents, scoped to the
+    # private repos the flake pulls; grant it each new one there.
     # The secret binds the token to `github.com/psoldunov`, not all of
     # github.com, so Nix fetches public inputs anonymously. Orgs that restrict
     # fine-grained PATs (ensemblr-hq rejects ones that live over 366 days)
