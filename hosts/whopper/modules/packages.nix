@@ -245,7 +245,6 @@
     playerctl
     qdigidoc
     libdigidocpp
-    logitech-udev-rules
     fastfetch
     kdePackages.breeze-icons
     vapor-kde-theme

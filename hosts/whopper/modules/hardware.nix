@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -42,11 +43,6 @@ in {
       users = ["psoldunov"];
       batteryNotifier.enable = true;
     };
-    logitech = {
-      wireless = {
-        enable = true;
-      };
-    };
     sane.enable = true;
     bluetooth = {
       enable = true;
@@ -71,11 +67,27 @@ in {
     ensureDefaultPrinter = "HP_LaserJet_MFP_M28w_9B18D8";
   };
 
-  # Solaar, for the Logitech receiver above. This replaces
-  # `hardware.logitech.wireless.enableGraphical`, which nixpkgs renamed; the
-  # option brings the package, so it is no longer in ./packages.nix. The
-  # package is built from the psoldunov/Solaar fork; see overlays/solaar.nix.
-  programs.solaar.enable = true;
+  # OpenLogi, for the Logitech mice and the Unifying receiver. The option brings
+  # the package and its udev rules, but NixOS does not start the unit the package
+  # ships in share/systemd/user, so the agent is declared here. The agent sees
+  # that this unit runs its own binary and does not write a second one.
+  #
+  # Button bindings live in ~/.config/openlogi/config.toml, which the app
+  # rewrites, so set them in the app.
+  programs.openlogi.enable = true;
+  systemd.user.services.openlogi-agent = {
+    description = "OpenLogi background agent";
+    wantedBy = ["graphical-session.target"];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session.target"];
+    # Keep the session's PATH: button actions can run commands and open apps.
+    enableDefaultPath = false;
+    serviceConfig = {
+      ExecStart = "${config.programs.openlogi.package}/bin/openlogi-agent";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
 
   # LibrePods, a tray app for AirPods over the Bluetooth adapter above: battery,
   # noise control modes, ear detection and conversational awareness. The option

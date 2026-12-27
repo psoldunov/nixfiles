@@ -52,9 +52,8 @@ in {
       icon = "org.telegram.desktop";
       exec = "${pkgs.telegram-desktop}/bin/Telegram -startintray";
     })
-    # Solaar's entry lives in ../programs/solaar.nix, which launches it through
-    # a wrapper. Notion's and Notion Calendar's live in ../programs/notion.nix
-    # and ../programs/notion-calendar.nix, beside the packages they launch.
+    # Notion's and Notion Calendar's entries live in ../programs/notion.nix and
+    # ../programs/notion-calendar.nix, beside the packages they launch.
     #
     # The package comes from the system module: programs._1password-gui
     # overrides its package with the polkit policy owners, so pkgs._1password-gui
