@@ -1,6 +1,7 @@
 # Tinyauth, the login screen at auth.theswisscheese.com for public apps that
-# have no login of their own. An app opts in through nginx's auth_request
-# (marklayer in ../services-web.nix); one login lasts a day across all of them.
+# have no login of their own. An app opts in through nginx's auth_request; one
+# login lasts a day across all of them. No app uses it now: MarkLayer did, and
+# commit 893ca70 has its nginx wiring.
 {config, ...}: {
   services.tinyauth = {
     enable = true;
