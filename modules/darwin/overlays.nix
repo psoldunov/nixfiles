@@ -23,6 +23,33 @@
         preConfigure = (old.preConfigure or "") + "\nexport ac_cv_prog_cc_c23=no\n";
         meta = old.meta // {platforms = prev.lib.platforms.linux ++ prev.lib.platforms.darwin;};
       });
+
+      # vvenc, which ffmpeg-full links, builds its bundled nlohmann_json with
+      # -Werror, and libc++ 22 deprecates what that copy uses. Take nixpkgs'
+      # nlohmann_json instead. Replacing the flag in place, the way nixpkgs'
+      # own fix does, keeps its hash, so cache.nixos.org has the build. Drop
+      # this once NixOS/nixpkgs#607837 reaches nixos-unstable.
+      vvenc = prev.vvenc.overrideAttrs (old: {
+        cmakeFlags =
+          map (
+            flag:
+              if prev.lib.hasPrefix "-DVVENC_ENABLE_THIRDPARTY_JSON" flag
+              then prev.lib.cmakeFeature "VVENC_ENABLE_THIRDPARTY_JSON" "SYSTEM"
+              else flag
+          )
+          old.cmakeFlags;
+      });
+
+      # Zig's generated bootstrap C passes uintptr_t * where uint64_t * is
+      # expected, which Clang 23 rejects. devenv needs this Zig through
+      # libghostty-vt. The flag is the one nixpkgs' own fix adds, so the hash
+      # matches its build. Drop this once NixOS/nixpkgs#608337 reaches
+      # nixos-unstable.
+      zig_0_16 = prev.zig_0_16.overrideAttrs (old: {
+        cmakeFlags =
+          old.cmakeFlags
+          ++ [(prev.lib.cmakeFeature "CMAKE_C_FLAGS" "-Wno-error=incompatible-pointer-types")];
+      });
     })
   ];
 }

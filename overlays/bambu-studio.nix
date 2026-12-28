@@ -16,12 +16,12 @@
 #   nix store prefetch-file https://github.com/bambulab/BambuStudio/releases/download/v<version>/BambuStudio_ubuntu24.04-v<version>-<build>.AppImage
 self: super: let
   pname = "bambu-studio";
-  version = "02.08.02.61";
-  build = "20260820225108";
+  version = "02.09.02.65";
+  build = "20261208142859";
 
   src = super.fetchurl {
     url = "https://github.com/bambulab/BambuStudio/releases/download/v${version}/BambuStudio_ubuntu24.04-v${version}-${build}.AppImage";
-    hash = "sha256-1QGxA/rFQkUT7A6Na8FF+zBxneLH2U1zINcjdAyBp/0=";
+    hash = "sha256-epT+1ehRFX3W7BiHenZX3W1kByhMWSc20xRFVe1bwEw=";
   };
 
   appimageContents = super.appimageTools.extract {inherit pname version src;};
