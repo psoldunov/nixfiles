@@ -117,8 +117,8 @@ A checkout lives at `~/.nixfiles` on Whopper and on each Mac, and any of them ca
 | GPU | Intel iGPU (intel-media-driver, Quick Sync, VAAPI) |
 | Storage | mdadm RAID array mounted at `/RAID`, NFS mounts `/mnt/{Media,Backup}` |
 | Network | static IP `10.24.24.2` (`enp8s0`), openssh (`AllowUsers psoldunov`) |
-| Services | jellyfin, plex, sonarr/radarr/lidarr/prowlarr/seerr, flaresolverr, uptime-kuma, immich, paperless, vaultwarden, infisical, nocodb, n8n, syncthing, sotf-server, concierge-server (Concierge's Sync server), cal-diy (scheduling, see [cal.diy](#caldiy)), marklayer (webpage annotation, see [MarkLayer](#marklayer)), tinyauth (login screen for apps without one), searx (SearXNG web search for agents, behind Basic Auth) |
-| Reverse proxy | nginx vhosts with Cloudflare DNS-01 ACME for `*.theswisscheese.com`. The UniFi port forward sends WAN 80/443 here from Cloudflare's IP ranges only. Kuma, Jellyfin, Immich, Home Assistant, cal.diy, MarkLayer and its login screen (`auth.theswisscheese.com`) are public through Cloudflare. The \*arr apps, Jellyseerr, Homarr, Portainer, Syncthing and the dashboard take LAN, loopback and Docker peers only ([nginx-lan-only.nix](hosts/bigtasty/modules/nginx-lan-only.nix)). A catch-all vhost refuses the bare IP and unknown names |
+| Services | jellyfin, plex, sonarr/radarr/lidarr/prowlarr/seerr, flaresolverr, uptime-kuma, immich, paperless, vaultwarden, infisical, nocodb, n8n, syncthing, sotf-server, concierge-server (Concierge's Sync server), cal-diy (scheduling, see [cal.diy](#caldiy)), marklayer (webpage annotation, see [MarkLayer](#marklayer)), tinyauth (login screen for apps without one, not used by any app now), searx (SearXNG web search for agents, behind Basic Auth) |
+| Reverse proxy | nginx vhosts with Cloudflare DNS-01 ACME for `*.theswisscheese.com`. The UniFi port forward sends WAN 80/443 here from Cloudflare's IP ranges only. Kuma, Jellyfin, Immich, Home Assistant, cal.diy, MarkLayer and the Tinyauth login screen (`auth.theswisscheese.com`) are public through Cloudflare. The \*arr apps, Jellyseerr, Homarr, Portainer, Syncthing and the dashboard take LAN, loopback and Docker peers only ([nginx-lan-only.nix](hosts/bigtasty/modules/nginx-lan-only.nix)). A catch-all vhost refuses the bare IP and unknown names |
 | Tunnels | `services.cloudflared` tunnel `CFD_MAIN_TUNNEL` (remotely managed: public hostnames live on the Cloudflare side, and the modules' `ingress` entries have no effect; MCP IS AVAILABLE FOR ALL CLOUDFLARE NEEDS through the `cloudflare-api` server), `services.cloudflare-dyndns` syncing DNS records |
 | Docker | `oci-containers`: slskd, transmission, homeassistant, portainer-ce, homarr (+ watchtower from the shared baseline). Networks created by `systemd.services.docker-networks` (After=docker.service), which also removes unused ones |
 | File sharing | `services.nfs.server` exports `/export/{transmission,slskd,Paperless,Files,Documents}`, Samba/samba-wsdd + Netatalk for AFP |
@@ -312,16 +312,9 @@ After the first login, change the password in Settings > Security > Password and
 
 Upstream supports Cloudflare Workers only and publishes no server image. The `marklayer-image` oneshot builds `localhost/marklayer:<tag>` on BigTasty from the commit pinned in the module, and [server.mjs](hosts/bigtasty/modules/services/marklayer/server.mjs) runs it in Miniflare, Cloudflare's local Workers runtime. To update, change `rev` and `hash`, then check that a board still opens. Voice-note transcripts need Workers AI and don't work here.
 
-Every page, share links included, asks for a login at https://auth.theswisscheese.com/ first. [Tinyauth](https://tinyauth.app) serves that screen ([services/tinyauth.nix](hosts/bigtasty/modules/services/tinyauth.nix)) and nginx checks each request with it. There are two accounts: `philipp`, and `guest` to hand to clients. MarkLayer treats them the same. Read the passwords from the checkout:
+The site is public. Anyone can open it, make a board and use a share link without a login.
 
-```sh
-sops -d --extract '["TINYAUTH_PASSWORD"]' secrets/bigtasty.yaml        # philipp
-sops -d --extract '["TINYAUTH_GUEST_PASSWORD"]' secrets/bigtasty.yaml  # guest
-```
-
-To add a person, make a hash with `mkpasswd -m bcrypt` and append `,<name>:<hash>` to `TINYAUTH_AUTH_USERS` in the `TINYAUTH_ENV` secret. A login lasts a day. An AI agent that uses a board's MCP address has to send the same username and password as Basic auth.
-
-MarkLayer loads whatever URL a user types from the home connection. Three limits keep that away from the LAN:
+MarkLayer loads whatever URL a visitor types from the home connection, so other websites see the home IP address for it. Three limits keep visitors away from the LAN:
 
 - The worker can only connect to public addresses, checked after DNS resolution, so a public name that points at `10.24.24.0/24` fails.
 - It can only use ports 80 and 443, because the router's own services also answer on the WAN IP from inside.
