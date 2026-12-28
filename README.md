@@ -310,7 +310,7 @@ After the first login, change the password in Settings > Security > Password and
 
 [services/marklayer](hosts/bigtasty/modules/services/marklayer/default.nix) runs [MarkLayer](https://github.com/thevrus/MarkLayer), which puts shared comments and drawings on any webpage, at https://marklayer.theswisscheese.com/. nginx proxies it to `127.0.0.1:3011` and cloudflare-dyndns keeps its proxied record. Boards, uploads and the database are in `/RAID/apps/marklayer`, which no backup job covers. The container stays down when `/RAID` isn't mounted.
 
-Upstream supports Cloudflare Workers only and publishes no server image. The `marklayer-image` oneshot builds `localhost/marklayer:<tag>` on BigTasty from the commit pinned in the module, and [server.mjs](hosts/bigtasty/modules/services/marklayer/server.mjs) runs it in Miniflare, Cloudflare's local Workers runtime. To update, change `rev` and `hash`, then check that a board still opens. Voice-note transcripts need Workers AI and don't work here.
+Upstream supports Cloudflare Workers only and publishes no server image. The `marklayer-image` oneshot builds `localhost/marklayer:<tag>` on BigTasty from the commit pinned in the module, and [server.mjs](hosts/bigtasty/modules/services/marklayer/server.mjs) runs it in Miniflare, Cloudflare's local Workers runtime. The build applies [turbopack.patch](hosts/bigtasty/modules/services/marklayer/turbopack.patch). Without it, JavaScript doesn't run on annotated pages built with Next.js and Turbopack. To update, change `rev` and `hash`, then check that a board still opens and that the menus on a Next.js page work. Voice-note transcripts need Workers AI and don't work here.
 
 The site is public. Anyone can open it, make a board and use a share link without a login.
 
