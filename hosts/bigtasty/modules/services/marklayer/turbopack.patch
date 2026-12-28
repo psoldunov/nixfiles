@@ -1,0 +1,13 @@
+diff --git a/apps/worker/src/proxy/inject/fetch-shim.ts b/apps/worker/src/proxy/inject/fetch-shim.ts
+index a842af4..ed82bf1 100644
+--- a/apps/worker/src/proxy/inject/fetch-shim.ts
++++ b/apps/worker/src/proxy/inject/fetch-shim.ts
+@@ -16,7 +16,7 @@ const WRAP_IMG = `var _I=window.HTMLImageElement,_S=window.HTMLSourceElement;fun
+  * rewritten. Script-set images go through only when they are the target's own, the rule markup images follow.
+  */
+ export const fetchShimScript = ({ selfOrigin, baseUrl }: { selfOrigin: string; baseUrl: URL }): string =>
+-  `<script>(function(){var H="${selfOrigin}";var B="${escapeForScript(baseUrl.origin)}";var T="${escapeForScript(pxTarget(baseUrl))}";var S="${baseUrl.protocol === 'http:' ? 'http/' : ''}";function _pw(s){try{var u=new URL(s,location.href);if(/^https?:$/.test(u.protocol)){if(u.origin!==location.origin)return H+"/px/"+(u.protocol==="http:"?S:"")+u.host+u.pathname+u.search;if(u.pathname!=="/"&&!/^\\/px(\\/|$)/.test(u.pathname))return H+"/px/"+T+u.pathname+u.search}}catch(e){}return null}function _pi(s){try{var u=new URL(s,document.baseURI);if(u.origin===B)return H+"/px/"+T+u.pathname+u.search}catch(e){}return null}${WRAP};${WRAP_IMG}})()</script>`;
++  `<script>(function(){var H="${selfOrigin}";var B="${escapeForScript(baseUrl.origin)}";var T="${escapeForScript(pxTarget(baseUrl))}";var S="${baseUrl.protocol === 'http:' ? 'http/' : ''}";function _pw(s){try{var u=new URL(s,location.href);if(/^https?:$/.test(u.protocol)){if(u.origin!==location.origin)return H+"/px/"+(u.protocol==="http:"?S:"")+u.host+u.pathname+u.search;if(u.pathname!=="/"&&!/^\\/px(\\/|$)/.test(u.pathname))return H+"/px/"+T+u.pathname+u.search}}catch(e){}return null}function _pi(s){try{var u=new URL(s,document.baseURI);if(u.origin===B)return H+"/px/"+T+u.pathname+u.search}catch(e){}return null}${WRAP};${WRAP_IMG};var _SP=window.HTMLScriptElement&&HTMLScriptElement.prototype,_PX=H+"/px/"+T+"/";if(_SP)_SP.getAttribute=function(n){var v=Element.prototype.getAttribute.call(this,n);return v&&String(n).toLowerCase()==="src"&&v.indexOf(_PX)===0?v.slice(_PX.length-1):v}})()</script>`;
+ 
+ /**
+  * An uploaded page's root-relative fetch, XHR and script-set image calls, moved under `root` (`/h/<id>`): the zip's

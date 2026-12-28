@@ -27,6 +27,10 @@
       rev = "d6bbc8b56d2a58b2177db73fadaaca4d54b900a4";
       hash = "sha256-o0GU6kI+WnUp6jaTCyeLwQL34IqXwztU0/uwpkD2HbA=";
     };
+    # The proxy rewrites every script's `src`, and Turbopack (Next.js) knows its
+    # chunks by that attribute: it waited forever for them, so no JavaScript ran
+    # on those pages. The patch makes scripts report the `src` the site wrote.
+    patches = [./turbopack.patch];
     # Upstream's origin is a constant that ends up in embed codes, the API spec
     # and page links. Its .dockerignore leaves out everything but its relay.
     postPatch = ''
