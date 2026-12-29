@@ -322,6 +322,8 @@ MarkLayer loads whatever URL a visitor types from the home connection, so other 
 
 Boards and uploads are deleted 90 days after their last view. MarkLayer's own sign-in links, for its dashboard, go through Resend as `marklayer@theswisscheese.com`, using the key in `CONCIERGE_SMTP_PASSWORD`. The Chrome extension from the store saves to marklayer.app, not to this server.
 
+Claude Code, Codex and pi read and answer board comments through the `marklayer` MCP server ([mcp.nix](modules/home/programs/claude-code/mcp.nix)), which points at this instance. Give the agent a board's share link to start.
+
 ## BigKing modules
 
 [hosts/bigking/modules/default.nix](hosts/bigking/modules/default.nix) imports:

@@ -175,6 +175,19 @@ in {
             PAPERLESS_PUBLIC_URL = "https://paperless.theswisscheese.com";
           };
         };
+
+        # MarkLayer boards on BigTasty
+        # (hosts/bigtasty/modules/services/marklayer). Without
+        # MARKLAYER_API_BASE it talks to the public marklayer.app. No login:
+        # a share link is the access token.
+        marklayer = {
+          command = "${pkgs.bun}/bin/bunx";
+          args = [
+            "-y"
+            "marklayer-mcp@0.9.0"
+          ];
+          env.MARKLAYER_API_BASE = "https://marklayer.theswisscheese.com";
+        };
       }
       # REA, reverse engineering over MCP. JavaScript, Electron and .NET
       # targets need no engine; native binaries go through nixpkgs' Ghidra,

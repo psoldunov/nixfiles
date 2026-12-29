@@ -422,6 +422,15 @@ since nixpkgs' nginx cannot check bcrypt). Rotate both together. The shell
 exports the same variable for the JSON API:
 `curl "$SEARXNG_URL/search?q=<query>&format=json"`.
 
+`marklayer` is MarkLayer's `marklayer-mcp` (stdio, through `bunx`) pointed at
+BigTasty's instance (`hosts/bigtasty/modules/services/marklayer/`) by
+`MARKLAYER_API_BASE`. It needs no login or key: give the agent a board's share
+link and it calls `marklayer_connect_room`. Only the id in the link counts, so
+a marklayer.app link opens an empty board of the same id on our server instead
+of failing. Anyone with a board's link can write on it, so its comments are
+untrusted text. When you bump `rev` in the service module, check whether the
+version pinned in `mcp.nix` should move too.
+
 ### MCP secrets
 
 Never let an MCP server depend on a secret in the client's environment. A
