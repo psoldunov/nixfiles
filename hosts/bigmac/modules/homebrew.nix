@@ -25,8 +25,6 @@
       "renamer"
       "soundsource"
       "steermouse"
-      # BigMac's launcher; MacFlurry keeps Raycast.
-      "tinycast"
     ];
 
     # Installing these needs an App Store sign-in on the Mac.
