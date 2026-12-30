@@ -3,13 +3,6 @@
 # merges the two, and a cleanup on BigMac keeps what either one lists.
 {...}: {
   homebrew = {
-    taps = [
-      {
-        name = "xykong/tap";
-        trusted = true;
-      }
-    ];
-
     casks = [
       "affinity-designer"
       "affinity-photo"
@@ -21,7 +14,6 @@
       "downie"
       "dropzone"
       "expressvpn"
-      "xykong/tap/flux-markdown"
       "geekbench"
       "keymapp"
       "klokki"

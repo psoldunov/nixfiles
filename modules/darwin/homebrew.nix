@@ -45,6 +45,7 @@
         "psoldunov/tap"
         "steipete/tap"
         "teamookla/speedtest"
+        "xykong/tap"
         "yakitrak/yakitrak"
       ];
 
@@ -91,6 +92,7 @@
       "cyberduck"
       "discord"
       "figma"
+      "xykong/tap/flux-markdown"
       "font-jetbrains-mono-nerd-font"
       "ghostty"
       "github"
