@@ -119,6 +119,7 @@
       "spotify"
       "telegram-desktop"
       "tg-pro"
+      "tinycast"
       # Also feeds Claude Code's statusline (modules/home/darwin/default.nix).
       "psoldunov/tap/token-station"
       "transmission-remote-gui"
