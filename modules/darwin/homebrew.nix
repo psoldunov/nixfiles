@@ -112,7 +112,6 @@
       "plexamp"
       "postman"
       "puremac"
-      "raycast"
       "rectangle"
       "screen-studio"
       "psoldunov/tap/skrepka"

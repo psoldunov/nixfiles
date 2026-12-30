@@ -4,7 +4,10 @@
 # not in the shared list, so BigMac doesn't pick it up.
 {...}: {
   homebrew = {
-    casks = [];
+    casks = [
+      # BigMac uses Tinycast instead.
+      "raycast"
+    ];
 
     # Installing these needs an App Store sign-in on the Mac.
     masApps = {
