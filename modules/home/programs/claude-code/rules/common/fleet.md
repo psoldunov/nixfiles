@@ -25,8 +25,9 @@ lives on Whopper and the Macs.
 - Run one-shot commands as
   `ssh -o BatchMode=yes -o ConnectTimeout=5 <alias> '<command>'`, so a host
   that is down fails in seconds.
-- `fleet status` lists which hosts answer. BigMac, MacFlurry and ShackStack
-  are often asleep or away.
+- `fleet status` lists which hosts answer. Only BigTasty, BigKing and PiHome
+  are always on. Whopper, BigMac, MacFlurry and ShackStack may be asleep or
+  away, which is not a fault.
 - Off the home network, BigTasty and BigKing answer as
   `bigtasty.theswisscheese.com` and `bigking.theswisscheese.com` through
   Cloudflare Access.

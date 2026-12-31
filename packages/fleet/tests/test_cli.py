@@ -47,6 +47,19 @@ def problem_run(directory="/runs/20261109-140000-update"):
     )
 
 
+class AskPlan(unittest.TestCase):
+    def pick(self, choose):
+        cfg = support.config("BigMac")
+        with mock.patch.object(cli.inventory, "probe", return_value={h.name: False for h in cfg.hosts}), \
+                mock.patch.object(cli.interactive, "pick_hosts", side_effect=lambda cfg, action, hosts, online: choose(hosts)), \
+                mock.patch.object(cli.interactive, "confirm", return_value=False):
+            return cli.ask_plan(cfg, "rebuild", support.console())
+
+    def test_picking_every_host_in_the_menu_counts_as_all(self):
+        self.assertTrue(self.pick(lambda hosts: hosts).from_all)
+        self.assertFalse(self.pick(lambda hosts: hosts[:1]).from_all)
+
+
 class Prompt(unittest.TestCase):
     def test_names_hosts_errors_warnings_and_the_report(self):
         text = agent.prompt(problem_run())

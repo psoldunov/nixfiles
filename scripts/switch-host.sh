@@ -14,7 +14,7 @@
 #   scripts/switch-host.sh <host> --update      switch, then update_bleeding_edge on a Mac
 #   scripts/switch-host.sh <host> --if-online   skip, with a warning and exit 0, when
 #                                               the host does not answer (the -all
-#                                               scripts use it for the laptop and the HTPC)
+#                                               scripts use it for the workstations and the HTPC)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

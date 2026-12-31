@@ -27,7 +27,7 @@ class UsageError(Exception):
 class Host:
     name: str
     kind: str
-    # Often asleep or away: `all` skips it when it doesn't answer.
+    # May be asleep or away: `all` skips it when it doesn't answer.
     roaming: bool = False
     # Others resolve names through it, so it switches alone after them.
     last: bool = False
