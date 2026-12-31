@@ -4,7 +4,8 @@
 #
 #   - Every GUI app is a cask; App Store-only apps are masApps.
 #   - Agent CLIs that ship several releases a week come from Homebrew
-#     (codex and claude-code@latest are casks), so they stay ahead of nixpkgs.
+#     (codex, claude-code@latest and muse-code are casks), so they stay ahead
+#     of nixpkgs.
 #   - Formulae that live only in third-party taps, or are macOS-specific and
 #     missing from nixpkgs, stay here too.
 #   - Every other CLI comes from nixpkgs: the shared set in
@@ -81,6 +82,8 @@
       # Anthropic's `latest` channel; Linux pins it in overlays/claude-code.
       "claude-code@latest"
       "codex"
+      # Meta's `muse` CLI; Linux pins it in overlays/muse-code.
+      "muse-code"
       # Vercel CLI; Homebrew ships it as a cask, no longer a formula.
       "vercel"
       "1password"

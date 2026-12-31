@@ -3,6 +3,7 @@
     claude-code
     # Installed system-wide as on Whopper; ../home/agents.nix configures it.
     codex
+    muse-code
     bun
     pnpm
     cargo
