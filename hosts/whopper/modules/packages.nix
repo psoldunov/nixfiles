@@ -144,6 +144,7 @@
   # libgpod.
   environment.systemPackages = with pkgs; [
     codex
+    muse-code
     puppeteer-cli
     kdePackages.breeze-gtk
     abcde

@@ -248,6 +248,42 @@
     echo "Codex pin: $CURRENT -> $VERSION"
   '';
 
+  # Pins overlays/muse-code to the release on Meta's `muse-stable` channel (or
+  # the full version given as $1, e.g. 1.5.5-R11585.1). The release manifest
+  # carries the binary's sha256, so the pin needs no prefetch.
+  update_muse_code = pkgs.writeShellScriptBin "update_muse_code" ''
+    set -euo pipefail
+    FLAKE_DIR="''${FLAKE_DIR:-''${HOME}/.nixfiles}"
+    TARGET="$FLAKE_DIR/overlays/muse-code/pin.json"
+    RELEASE="''${1:-$(${pkgs.curl}/bin/curl -fsSL "https://api.meta.ai/muse-code/channels/muse-stable" \
+      | ${jq} -r '.version // empty')}"
+    if ! [[ "$RELEASE" =~ ^([0-9]+\.[0-9]+\.[0-9]+)-(R[0-9.]+)$ ]]; then
+      echo "update_muse_code: unexpected version '$RELEASE'" >&2
+      exit 1
+    fi
+    VERSION="''${BASH_REMATCH[1]}"
+    BUILD="''${BASH_REMATCH[2]}"
+    CURRENT="$(${jq} -r '"\(.version)-\(.build)"' "$TARGET" 2>/dev/null || echo none)"
+    if [ "$CURRENT" = "$RELEASE" ]; then
+      echo "Muse Code already pinned at $RELEASE."
+      exit 0
+    fi
+    CHECKSUM="$(${pkgs.curl}/bin/curl -fsSL \
+      "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=$RELEASE&file=manifest.json" \
+      | ${jq} -r '.artifacts.x86_linux.checksum // empty')"
+    if ! [[ "$CHECKSUM" =~ ^[0-9a-f]{64}$ ]]; then
+      echo "update_muse_code: manifest for $RELEASE is malformed" >&2
+      exit 1
+    fi
+    HASH="$(nix hash convert --hash-algo sha256 --to sri "$CHECKSUM")"
+    TMP="$(mktemp)"
+    trap 'rm -f "$TMP"' EXIT
+    ${jq} -n --arg version "$VERSION" --arg build "$BUILD" --arg hash "$HASH" \
+      '{version: $version, build: $build, hash: $hash}' > "$TMP"
+    install -m 644 "$TMP" "$TARGET"
+    echo "Muse Code pin: $CURRENT -> $RELEASE"
+  '';
+
   # Pins overlays/pi-coding-agent to the newest GitHub release (or the version
   # given as $1, e.g. 1.0.4). A release needs three hashes: the source
   # tarball, its npm dependency cache (prefetch-npm-deps over the tagged
@@ -406,6 +442,7 @@
         update_amp_desktop
         update_open_pencil
         update_codex
+        update_muse_code
         update_pi_coding_agent
       ];
       bleedingEdge =
@@ -437,6 +474,7 @@
         update_amp_desktop
         update_open_pencil
         update_codex
+        update_muse_code
         update_pi_coding_agent
         fleet
         ;

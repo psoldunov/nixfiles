@@ -10,6 +10,7 @@
     (import ../../../overlays/vapor-kde.nix)
     (import ../../../overlays/duckstation)
     (import ../../../overlays/motrix)
+    (import ../../../overlays/muse-code)
     (import ../../../overlays/pi-coding-agent)
     (import ../../../overlays/bun.nix)
     (import ../../../overlays/bambu-studio.nix)
