@@ -10,7 +10,7 @@ import inventory  # noqa: E402
 from runner import Console  # noqa: E402
 
 HOSTS = [
-    {"name": "Whopper", "kind": "nixos", "sleep": True, "wakeMac": "98:b7:85:1f:2c:9a"},
+    {"name": "Whopper", "kind": "nixos", "roaming": True, "sleep": True, "wakeMac": "98:b7:85:1f:2c:9a"},
     {"name": "BigTasty", "kind": "nixos"},
     {"name": "BigKing", "kind": "nixos"},
     {"name": "ShackStack", "kind": "nixos", "roaming": True, "sleep": True, "wakeMac": "cc:28:aa:86:dd:6a"},

@@ -366,7 +366,9 @@
 
   # The hosts fleet (packages/fleet) works on, each reached as
   # <user>@<lower-cased name> through the ssh config (./ssh.nix).
-  # - roaming: often asleep or away, so `all` skips it when it doesn't answer.
+  # - roaming: may be asleep or away, so `all` skips it when it doesn't answer.
+  #   Every workstation and the HTPC; only BigTasty, BigKing and PiHome are
+  #   always on, so silence from one of those is a failure.
   # - last: switched alone, after the others. The rest of the fleet resolves
   #   names through PiHome, and a switch that restarts AdGuard or Unbound
   #   would break their downloads mid-build.
@@ -379,6 +381,7 @@
     {
       name = "Whopper";
       kind = "nixos";
+      roaming = true;
       sleep = true;
       wakeMac = "98:b7:85:1f:2c:9a";
     }

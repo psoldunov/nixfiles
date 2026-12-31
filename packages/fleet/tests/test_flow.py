@@ -106,6 +106,16 @@ class Rebuild(FlowCase):
         self.assertIn("not answering over ssh", status["BigKing"][1])
         self.assertEqual(status["BigTasty"], ("ok", ""))
 
+    def test_only_the_always_on_hosts_fail_when_nothing_answers(self):
+        self.cfg = support.config("BigMac", state=str(Path(self.tmp.name, "state")), flake=str(self.flake))
+        hosts = [h.name for h in self.cfg.hosts if h.name != "BigMac"]
+        for action in ("rebuild", "update", "clean", "reboot"):
+            with self.subTest(action):
+                run = self.go(self.plan(action, hosts, from_all=True), online=lambda target: False).run
+                by_status = {s: {e.host for e in run.entries if e.status == s} for s in ("failed", "skipped")}
+                self.assertEqual(by_status["failed"], {"BigTasty", "BigKing", "PiHome"})
+                self.assertEqual(by_status["skipped"], {"Whopper", "ShackStack", "MacFlurry"})
+
     def test_a_host_that_never_answered_holds_the_commit_back(self):
         run = self.go(self.plan("rebuild", ["BigTasty", "BigKing"]), online=lambda t: t.endswith("bigtasty")).run
         self.assertNotIn("commit and push", [e.phase for e in run.entries])

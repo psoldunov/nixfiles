@@ -41,9 +41,9 @@ REBOOT_HELP = {
 }
 EPILOG = """\
 Hosts go by their flake names, in any case. `all` means every host, minus the
-roaming ones (ShackStack and the Macs) that don't answer. Without host names,
-fleet asks which ones when it runs on a terminal; with no command at all, it
-asks for that too. Each run keeps its logs and a report.md under
+roaming ones (Whopper, ShackStack and the Macs) that don't answer. Without
+host names, fleet asks which ones when it runs on a terminal; with no command
+at all, it asks for that too. Each run keeps its logs and a report.md under
 ~/.local/state/fleet/runs, and `fleet fix` hands the last one to an agent."""
 
 
@@ -85,6 +85,8 @@ def capable(cfg: Config, action: str, hosts: list[Host], from_all: bool) -> list
 
 
 def ask_plan(cfg: Config, action: str, console: Console, reboot: bool = False, wake: bool = False) -> Plan:
+    """The plan picked in the menu. Picking every host counts as `all`, so
+    the run skips roaming hosts that don't answer."""
     candidates = capable(cfg, action, list(cfg.hosts), from_all=True)
     if not candidates:
         raise UsageError(f"no host can {action}")
@@ -98,7 +100,7 @@ def ask_plan(cfg: Config, action: str, console: Console, reboot: bool = False, w
         if not reboot:
             question = "Reboot them first, then clean?" if action == "clean" else "Reboot them afterwards?"
             reboot = interactive.confirm(cfg, question, default=action == "clean")
-    return Plan(action, tuple(hosts), from_all=False, reboot=reboot, wake=wake)
+    return Plan(action, tuple(hosts), from_all=len(hosts) == len(candidates), reboot=reboot, wake=wake)
 
 
 def print_summary(result: Result, console: Console) -> None:
