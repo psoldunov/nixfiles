@@ -156,6 +156,10 @@ in {
         # with the Motion+ account.
         motion.url = "https://mcp.motion.dev/plus";
 
+        # Product Hunt's hosted server: product search, launches and ads.
+        # Search works signed out; the rest is OAuth: sign in through /mcp.
+        product-hunt.url = "https://mcp.producthunt.com/mcp";
+
         # BigTasty's SearXNG (hosts/bigtasty/modules/services/searxng.nix).
         # The Basic Auth login rides in the URL, which mcp-searxng accepts.
         searxng = mcpLaunchEnv "searxng" {

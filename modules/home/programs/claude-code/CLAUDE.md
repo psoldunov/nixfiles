@@ -413,6 +413,13 @@ Motion+ account; the old `motion-plus` API key flow is retired, so nothing goes
 in sops. The free server at `https://mcp.motion.dev` is a subset of it, so do
 not add both. Keep the name `motion`: the skill looks the server up by it.
 
+`product-hunt` is Product Hunt's remote server
+(`https://mcp.producthunt.com/mcp`): product and MCP server search, launches
+and ads. It connects and lists its tools signed out. Launches and ads need
+OAuth (dynamic client registration and PKCE, so nothing goes in sops): sign in
+through `/mcp`. The `launches:write` and `ads:write` scopes let an agent
+schedule a launch and submit an ad campaign, so grant them only when needed.
+
 `searxng` is nixpkgs' `mcp-searxng` (stdio) pointed at BigTasty's SearXNG
 (`hosts/bigtasty/modules/services/searxng.nix`). `SEARXNG_URL`
 (`secrets/shared.yaml`) is `https://psoldunov:<password>@search.theswisscheese.com`;
