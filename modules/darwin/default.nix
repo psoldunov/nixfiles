@@ -7,6 +7,7 @@
     ./homebrew.nix
     ./nix.nix
     ./overlays.nix
+    ./skhd.nix
     ./sops.nix
     ./system.nix
   ];
