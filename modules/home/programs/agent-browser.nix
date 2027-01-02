@@ -17,5 +17,9 @@ in {
 
   home.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     AGENT_BROWSER_EXECUTABLE_PATH = "${playwright.browsers-chromium}/chromium-${playwright.browsersJSON.chromium.revision}/chrome-linux64/chrome";
+    # Without it Whopper's desktop session gets no WebGL at all; with it, the
+    # GPU. Where there is no display (ssh, BigTasty), Chromium renders in
+    # software with or without it.
+    AGENT_BROWSER_ARGS = "--use-angle=gl";
   };
 }
